@@ -49,13 +49,21 @@ jobs:
 
       - name: Tester API et Streamlit
         run: |
-          curl --retry 15 --retry-delay 3 --retry-connrefused -fsS http://localhost:8000/health
+          echo "Attente du demarrage de l'API..."
+          curl --retry 20 --retry-delay 3 --retry-all-errors --max-time 10 -fsS http://localhost:8000/health
           echo ""
+
           curl -fsS http://localhost:8000/health | python -c "import sys,json; assert json.load(sys.stdin)['model_loaded']"
+
+          echo "Statistiques API :"
           curl -fsS http://localhost:8000/stats
           echo ""
+
+          echo "Version deployee :"
           curl -fsS http://localhost:8000/openapi.json | python -c "import sys,json; print(json.load(sys.stdin)['info'])"
-          curl --retry 15 --retry-delay 3 --retry-connrefused -fsS http://localhost:8501/_stcore/health
+
+          echo "Attente de Streamlit..."
+          curl --retry 20 --retry-delay 3 --retry-all-errors --max-time 10 -fsS http://localhost:8501/_stcore/health
 
       - name: Simuler des relevés chauds depuis un client
         working-directory: TP/TP7/deploy
