@@ -82,6 +82,40 @@ jobs:
           echo "Code de sortie : $code"
           test "$code" -eq 1
 
+      - name: Mise a jour vers v0.5.1
+        working-directory: TP/TP7/deploy
+        run: |
+          start=$(date +%s)
+          sed -i 's|^MAINTAI_IMAGE=.*|MAINTAI_IMAGE=ghcr.io/h20-sys/maintai:v0.5.1|' .env
+
+          docker compose pull
+          docker compose up -d
+
+          curl --retry 20 --retry-delay 3 --retry-all-errors --max-time 10 -fsS http://localhost:8000/health
+          echo ""
+
+          curl -fsS http://localhost:8000/openapi.json | python -c "import sys,json; v=json.load(sys.stdin)['info']['version']; print('Version API :',v); assert v=='0.5.1'"
+
+          echo "Duree de mise a jour : $(($(date +%s)-start)) secondes"
+          docker compose ps
+
+      - name: Rollback vers v0.5.0
+        working-directory: TP/TP7/deploy
+        run: |
+          start=$(date +%s)
+          sed -i 's|^MAINTAI_IMAGE=.*|MAINTAI_IMAGE=ghcr.io/h20-sys/maintai:v0.5.0|' .env
+
+          docker compose up -d
+
+          curl --retry 20 --retry-delay 3 --retry-all-errors --max-time 10 -fsS http://localhost:8000/health
+          echo ""
+
+          curl -fsS http://localhost:8000/openapi.json | python -c "import sys,json; v=json.load(sys.stdin)['info']['version']; print('Version API :',v); assert v=='0.5.0'"
+
+          echo "Duree du rollback : $(($(date +%s)-start)) secondes"
+          docker compose ps
+
+
       - name: Afficher les logs
         if: always()
         working-directory: TP/TP7/deploy
