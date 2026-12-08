@@ -5,10 +5,10 @@ Usage : python -m maintai.llm "la presse 3 chauffe, 85 °C, et vibre fort depuis
 import json
 import sys
 from collections.abc import Callable
-from typing import Literal  # noqa: F401  (sprint 1)
+from typing import Literal
 
 import httpx
-from pydantic import BaseModel, Field, ValidationError  # noqa: F401  (sprint 1)
+from pydantic import BaseModel, Field, ValidationError
 
 from maintai.config import get_settings
 
