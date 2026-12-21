@@ -1,0 +1,23 @@
+[
+  {
+    "params": {
+      "clf__estimator__C": 0.1
+    },
+    "mean_f1_macro": 0.8148412233892856,
+    "std_f1_macro": 0.002852333351237304
+  },
+  {
+    "params": {
+      "clf__estimator__C": 0.3
+    },
+    "mean_f1_macro": 0.8207685982031631,
+    "std_f1_macro": 0.003639046120022386
+  },
+  {
+    "params": {
+      "clf__estimator__C": 1.0
+    },
+    "mean_f1_macro": 0.8206669196794899,
+    "std_f1_macro": 0.0036999719076263
+  }
+]
