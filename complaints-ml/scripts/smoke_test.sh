@@ -13,6 +13,9 @@ if [ -f "$ROOT/.env" ]; then
 fi
 : "${USER_USERNAME:?USER_USERNAME manquant}" "${USER_PASSWORD:?USER_PASSWORD manquant}"
 CURL=(curl -sk --max-time 15)
+# python3 sous Linux ; sous Windows (Git Bash), python3 est souvent un raccourci du Microsoft Store qui ne fait rien.
+PYTHON=python3
+"$PYTHON" -c "" >/dev/null 2>&1 || PYTHON=python
 FAIL=0
 
 check() {  # check <libellé> <code attendu> <code obtenu>
@@ -36,14 +39,14 @@ check "Prédiction sans jeton" 401 "$(code -X POST "$API/v1/predict" -H 'Content
 
 TOKEN="$("${CURL[@]}" -X POST "$API/v1/auth/token" \
   --data-urlencode "username=$USER_USERNAME" --data-urlencode "password=$USER_PASSWORD" \
-  | python3 -c 'import sys, json; print(json.load(sys.stdin).get("access_token", ""))')"
+  | "$PYTHON" -c 'import sys, json; sys.stdout.write(json.load(sys.stdin).get("access_token", ""))')"
 if [ -z "$TOKEN" ]; then echo "ÉCHEC connexion : pas de jeton"; exit 1; fi
 echo "OK    connexion (jeton obtenu)"
 
 RESPONSE="$("${CURL[@]}" -X POST "$API/v1/predict" -H "Authorization: Bearer $TOKEN" \
   -H 'Content-Type: application/json' \
   -d '{"text":"The debt collector keeps calling me at work about a debt I already paid."}')"
-LABEL="$(echo "$RESPONSE" | python3 -c 'import sys, json; d = json.load(sys.stdin); print(d["label"] if len(d["top3"]) == 3 else "")')"
+LABEL="$(echo "$RESPONSE" | "$PYTHON" -c 'import sys, json; d = json.load(sys.stdin); sys.stdout.write(d["label"] if len(d["top3"]) == 3 else "")')"
 check "Prédiction (recouvrement)" debt_collection "$LABEL"
 check "Texte trop court" 422 "$(code -X POST "$API/v1/predict" -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"text":"short"}')"
 check "Route admin avec rôle user" 403 "$(code -X POST "$API/v1/admin/reload" -H "Authorization: Bearer $TOKEN")"
