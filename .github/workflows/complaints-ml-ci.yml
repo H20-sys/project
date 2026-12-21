@@ -1,21 +1,33 @@
-# Intégration continue : lint, tests (couverture >= 80 %), scans de sécurité,
+# complaints-ml — intégration continue : lint, tests (couverture >= 80 %), scans de sécurité,
 # construction et scan des images, puis test d'intégration de la stack complète.
-# Aucune pull request n'est fusionnée sans ce workflow vert (voir CONTRIBUTING.md).
-name: CI
+# Le projet vit dans le dossier complaints-ml/ du dépôt des TP : ce workflow ne se déclenche que si ce
+# dossier (ou ce fichier) change, et ses commandes s'exécutent dans complaints-ml/.
+# Aucune pull request vers develop n'est fusionnée sans ce workflow vert (voir complaints-ml/CONTRIBUTING.md).
+name: complaints-ml — CI
 
 on:
   push:
     branches: [main, develop]
+    paths:
+      - "complaints-ml/**"
+      - ".github/workflows/complaints-ml-*.yml"
   pull_request:
     branches: [main, develop]
+    paths:
+      - "complaints-ml/**"
+      - ".github/workflows/complaints-ml-*.yml"
   workflow_dispatch:
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: complaints-ml-ci-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: complaints-ml
 
 env:
   PYTHON_VERSION: "3.11"
@@ -44,7 +56,7 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
-          cache-dependency-path: requirements/*.txt
+          cache-dependency-path: complaints-ml/requirements/*.txt
       - run: pip install -r requirements/dev.txt
       - name: pytest (unitaires, données, modèle, MLflow, API, interface)
         run: >
@@ -61,9 +73,9 @@ jobs:
         with:
           name: rapports-tests
           path: |
-            coverage.xml
-            htmlcov/
-            reports/
+            complaints-ml/coverage.xml
+            complaints-ml/htmlcov/
+            complaints-ml/reports/
 
   security:
     name: Sécurité du code et des dépendances
@@ -72,7 +84,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0   # gitleaks analyse tout l'historique
+          fetch-depth: 0   # gitleaks analyse tout l'historique du projet
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PYTHON_VERSION }}
@@ -84,8 +96,10 @@ jobs:
           for f in requirements/api.txt requirements/ui.txt requirements/train.txt requirements/mlflow.txt; do
             echo "== $f"; pip-audit -r "$f" --strict --desc
           done
-      - name: gitleaks (secrets dans le dépôt)
-        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.30.1 git /repo --redact --verbose
+      - name: gitleaks (secrets dans l'historique du dossier complaints-ml/)
+        run: >
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo" zricethezav/gitleaks:v8.30.1
+          git /repo --redact --verbose --log-opts="-- complaints-ml"
 
   images:
     name: Image ${{ matrix.image }} (build + Trivy)
@@ -100,12 +114,12 @@ jobs:
       - uses: docker/setup-buildx-action@v4
       - uses: docker/build-push-action@v7
         with:
-          context: .
-          file: docker/${{ matrix.image }}.Dockerfile
+          context: complaints-ml
+          file: complaints-ml/docker/${{ matrix.image }}.Dockerfile
           tags: complaints-ml/${{ matrix.image }}:ci
           load: true
-          cache-from: type=gha,scope=${{ matrix.image }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.image }}
+          cache-from: type=gha,scope=complaints-ml-${{ matrix.image }}
+          cache-to: type=gha,mode=max,scope=complaints-ml-${{ matrix.image }}
       - name: Trivy — 0 vulnérabilité critique
         uses: aquasecurity/trivy-action@v0.36.0
         with:

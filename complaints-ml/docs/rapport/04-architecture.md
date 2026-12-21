@@ -69,18 +69,22 @@ exposés, mais uniquement sur `127.0.0.1`.
 
 ## 4.5 Arborescence du dépôt
 
+Le projet est le dossier `complaints-ml/` du dépôt des TP de la classe (H20-sys/project).
+
 ```
-complaints-ml/
-├── src/            données, nettoyage, entraînement, évaluation, qualité, registre (A, B)
-├── api/            API FastAPI (C)
-├── ui/             interface Streamlit (D)
-├── tests/          unit, model, mlops, api, ui, integration, load
-├── docker/         Dockerfiles et configuration Nginx (E)
-├── scripts/        secrets, certificats, smoke test, sauvegarde, configuration GitHub
-├── docs/           documentation, rapport, décisions d'architecture
-├── data/           brut (DVC), intermédiaire, traité, cas de référence
-├── dvc.yaml  params.yaml  docker-compose.yml  docker-compose.prod.yml
-└── .github/        CI, modèles d'issue et de pull request
+project/
+├── TP/             travaux pratiques de la classe
+├── .github/        workflows complaints-ml-*.yml, modèles d'issue et de pull request du projet
+└── complaints-ml/
+    ├── src/            données, nettoyage, entraînement, évaluation, qualité, registre (A, B)
+    ├── api/            API FastAPI (C)
+    ├── ui/             interface Streamlit (D)
+    ├── tests/          unit, model, mlops, api, ui, integration, load
+    ├── docker/         Dockerfiles et configuration Nginx (E)
+    ├── scripts/        secrets, certificats, smoke test, sauvegarde, configuration GitHub
+    ├── docs/           documentation, rapport, décisions d'architecture
+    ├── data/           brut (DVC), intermédiaire, traité, cas de référence
+    └── dvc.yaml  params.yaml  docker-compose.yml  docker-compose.prod.yml
 ```
 
 **À compléter (E)** : capture de `docker compose ps` avec tous les services `healthy`.

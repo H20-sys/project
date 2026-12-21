@@ -46,9 +46,9 @@ moins.
 ### 2. Récupérer le code
 
 ```bash
-git clone https://github.com/H20-sys/complaints-ml.git
-cd complaints-ml
-git checkout v1.0.0          # toujours déployer une version taguée
+git clone https://github.com/H20-sys/project.git
+cd project/complaints-ml          # le projet est un dossier du dépôt des TP
+git checkout complaints-ml-v1.0.0  # toujours déployer une version taguée
 ```
 
 ### 3. Générer les secrets
@@ -171,7 +171,7 @@ version précise. L'API sert l'ancien modèle dès le rechargement, sans redéma
 ### Revenir à la version précédente de l'application
 
 ```bash
-git checkout v1.0.0                       # tag précédent
+git checkout complaints-ml-v1.0.0         # tag précédent du projet
 IMAGE_TAG=1.0.0 docker compose -f docker-compose.prod.yml up -d --build --wait
 bash scripts/smoke_test.sh https://<nom-de-domaine>
 ```

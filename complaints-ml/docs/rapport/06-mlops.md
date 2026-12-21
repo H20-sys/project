@@ -87,7 +87,8 @@ clé avec un coût super-linéaire : mesuré à 20 s pour 20 000 termes, l'enreg
 
 ## 6.4 Intégration continue (GitHub Actions)
 
-À chaque push et pull request vers `main` et `develop`, cinq jobs s'exécutent :
+À chaque push et pull request vers `main` et `develop` qui modifie le projet, cinq jobs s'exécutent
+(workflow `complaints-ml-ci.yml`, à la racine du dépôt des TP, limité au dossier `complaints-ml/`) :
 
 | Job | Vérifications |
 |---|---|
