@@ -3,7 +3,7 @@
 Le projet est accepté lorsque tous les critères du cahier des charges (§ 14) sont vérifiés, **avec une
 preuve** jointe au rapport (capture, rapport de CI ou de test). L'équipe coche au fil des revues de jalon.
 
-- **Version recettée** : `v1.0.0`, commit `________`
+- **Version recettée** : `complaints-ml-v1.0.0`, commit `________`
 - **Date** : ____ / 12 / 2026
 - **Testeur extérieur** (interface et déploiement) : ______________________
 

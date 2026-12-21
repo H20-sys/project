@@ -1,6 +1,6 @@
-# Test de charge à la demande (onglet Actions > Load test > Run workflow) :
+# complaints-ml — test de charge à la demande (onglet Actions > complaints-ml — Load test > Run workflow) :
 # 20 utilisateurs simultanés pendant 5 minutes ; échec si p95 >= 300 ms ou erreur 5xx.
-name: Load test
+name: complaints-ml — Load test
 
 on:
   workflow_dispatch:
@@ -14,6 +14,10 @@ on:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    working-directory: complaints-ml   # le projet est dans ce dossier du dépôt des TP
 
 jobs:
   locust:
@@ -47,6 +51,6 @@ jobs:
         if: always()
         with:
           name: rapport-charge
-          path: reports/load/
+          path: complaints-ml/reports/load/
       - if: always()
         run: docker compose -f docker-compose.prod.yml down -v

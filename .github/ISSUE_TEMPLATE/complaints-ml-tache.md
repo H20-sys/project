@@ -1,8 +1,8 @@
 ---
-name: Tâche
-about: Une tâche du planning (une issue = une branche = une pull request)
+name: complaints-ml — Tâche
+about: Projet complaints-ml — une tâche du planning (une issue = une branche = une pull request)
 title: "[A01] "
-labels: ["tâche"]
+labels: ["tâche", "complaints-ml"]
 ---
 
 ## Objectif

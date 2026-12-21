@@ -15,7 +15,7 @@ d'entraînement lancé à la demande.
 | # | Étape | Commande principale |
 |---|---|---|
 | 1 | Préparer le serveur | Docker, Compose, ports 80 et 443 |
-| 2 | Récupérer le code d'une version | `git clone` puis `git checkout v1.0.0` |
+| 2 | Récupérer le code d'une version | `git clone` du dépôt des TP, `cd complaints-ml`, puis `git checkout complaints-ml-v1.0.0` |
 | 3 | Générer les secrets | `python3 scripts/generate_env.py --prod` |
 | 4 | Installer le certificat | `scripts/generate_cert.sh` ou Let's Encrypt |
 | 5 | Démarrer la stack | `docker compose -f docker-compose.prod.yml up -d --build --wait` |

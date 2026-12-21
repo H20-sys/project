@@ -1,3 +1,5 @@
+<!-- Modèle du projet complaints-ml. Pour l'obtenir : ajouter ?template=complaints-ml.md à l'adresse de la pull request. -->
+
 ## Tâche
 
 Closes #<!-- numéro de l'issue -->
