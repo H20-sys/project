@@ -72,6 +72,33 @@ python -m api.export_openapi # si l'API a changé : le contrat docs/openapi.json
 - Jamais de données dans Git : `dvc add` puis `dvc push`, seul le fichier `.dvc` est versionné.
 - Aucun texte de réclamation dans les journaux.
 
+## Mise en ligne initiale (B, une seule fois)
+
+Le dépôt local contient déjà `main`, `develop`, les 25 branches de tâches et les tags. Pour le publier :
+
+1. Créer sur GitHub un dépôt **vide** `H20-sys/complaints-ml` (privé, sans README ni .gitignore).
+2. Pousser tout l'historique :
+
+   ```bash
+   git remote add origin https://github.com/H20-sys/complaints-ml.git
+   git push -u origin main develop
+   git push origin --all          # branches de tâches
+   git push origin --tags         # v0.1.0, v0.5.0
+   ```
+
+3. Ajouter les 4 autres membres : *Settings > Collaborators > Add people*.
+4. Créer libellés, jalons, issues et protection des branches (GitHub CLI, `gh auth login`) :
+
+   ```bash
+   python scripts/github_setup.py --repo H20-sys/complaints-ml --dry-run      # vérifier d'abord
+   python scripts/github_setup.py --repo H20-sys/complaints-ml \
+       --members A=<login> B=<login> C=<login> D=<login> E=<login>
+   ```
+
+5. Partager les données : configurer le remote DVC partagé ([docs/mlops.md](docs/mlops.md)) puis `dvc push`.
+
+Chaque membre clone ensuite le dépôt, puis `dvc pull`, et travaille sur ses branches ([docs/equipe.md](docs/equipe.md)).
+
 ## Protection des branches (à configurer une fois par B)
 
 Sur GitHub : *Settings > Branches > Add branch ruleset*, pour `main` et `develop` :
