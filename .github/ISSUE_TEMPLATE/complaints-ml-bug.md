@@ -1,8 +1,8 @@
 ---
-name: Anomalie
-about: Signaler un comportement incorrect
+name: complaints-ml — Anomalie
+about: Projet complaints-ml — signaler un comportement incorrect
 title: "[Bug] "
-labels: ["bug"]
+labels: ["bug", "complaints-ml"]
 ---
 
 ## Constat

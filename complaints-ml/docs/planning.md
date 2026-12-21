@@ -12,7 +12,7 @@ d'API (modèle factice) et aux données synthétiques, qui découplent les rôle
 | J2 — Modèle de référence | mar. 22 déc. | Pipeline DVC complet, TF-IDF + régression logistique suivi dans MLflow | `dvc repro` reproduit les métriques |
 | J3 — MVP intégré | jeu. 24 déc. | API sécurisée servant le modèle, interface connectée, Compose | `docker compose up` : démonstration bout en bout |
 | J4 — Industrialisation | sam. 26 déc. | Registre, Nginx HTTPS, scans, tests d'intégration et de charge | Tous les critères d'acceptation cochés |
-| J5 — Livraison | lun. 28 déc. | Rapport, présentation, vidéo, recette signée, tag `v1.0.0` | Soutenance |
+| J5 — Livraison | lun. 28 déc. | Rapport, présentation, vidéo, recette signée, tag `complaints-ml-v1.0.0` | Soutenance |
 
 ## Diagramme de Gantt
 

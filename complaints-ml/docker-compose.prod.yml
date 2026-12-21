@@ -112,9 +112,12 @@ services:
     image: ${REGISTRY:-complaints-ml}/train:${IMAGE_TAG:-1.0.0}
     environment:
       MLFLOW_TRACKING_URI: http://mlflow:5000
+      PYTHONPATH: /repo/complaints-ml
     user: "${UID:-10001}:${GID:-10001}"
+    # Racine du dépôt Git (dossier parent) : DVC a besoin de .git, qui est au-dessus de complaints-ml/.
     volumes:
-      - .:/app
+      - ..:/repo
+    working_dir: /repo/complaints-ml
     depends_on:
       mlflow: { condition: service_healthy }
     networks: [backend, outbound]   # outbound : dvc pull depuis le remote DVC

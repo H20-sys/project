@@ -1,10 +1,16 @@
-"""Configure le dépôt GitHub : libellés, jalons, issues (une par tâche) et protection des branches.
+"""Configure GitHub pour le projet : libellés, jalons, issues (une par tâche) et, sur demande, protection.
 
-Prérequis : GitHub CLI installé et connecté (`gh auth login`), dépôt déjà créé et poussé.
+Le projet vit dans le dossier complaints-ml/ du dépôt des TP (H20-sys/project), partagé avec toute la classe :
+chaque issue porte le libellé « complaints-ml » et chaque jalon commence par « complaints-ml ».
 
-    python scripts/github_setup.py --repo H20-sys/complaints-ml --dry-run     # affiche sans rien créer
-    python scripts/github_setup.py --repo H20-sys/complaints-ml \\
-        --members A=login-a B=login-b C=login-c D=login-d E=login-e          # assigne les issues
+Prérequis : GitHub CLI installé et connecté (`gh auth login`), branches déjà poussées.
+
+    python scripts/github_setup.py --dry-run                                  # affiche sans rien créer
+    python scripts/github_setup.py --members A=login-a B=login-b C=login-c D=login-d E=login-e
+
+--protect ajoute un ruleset sur develop seulement (pull request relue, CI du projet verte). main reste sans
+règle : elle reçoit aussi les TP de la classe, que ces vérifications bloqueraient. Il faut être administrateur
+du dépôt (son propriétaire) pour créer un ruleset.
 
 Le script est idempotent : un libellé, un jalon ou une issue qui existe déjà (même titre) est ignoré.
 """
@@ -21,15 +27,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ISSUES = ROOT / "scripts" / "github" / "issues.csv"
+DEFAULT_REPO = "H20-sys/project"
+PROJECT_LABEL = "complaints-ml"
 
+# Titre affiché sur GitHub : préfixé par le nom du projet (voir milestone_title).
 MILESTONES = {
     "J1": ("J1 — Cadrage", "2026-12-21", "Dépôt, branches, CI verte, contrat OpenAPI v0, données acquises"),
     "J2": ("J2 — Modèle de référence", "2026-12-22", "Pipeline DVC complet, référence suivie dans MLflow"),
     "J3": ("J3 — MVP intégré", "2026-12-24", "API sécurisée servant le modèle, interface connectée, Compose"),
     "J4": ("J4 — Industrialisation", "2026-12-26", "Registre, HTTPS, scans, intégration et charge"),
-    "J5": ("J5 — Livraison", "2026-12-28", "Rapport, soutenance, recette signée, tag v1.0.0"),
+    "J5": ("J5 — Livraison", "2026-12-28", "Rapport, soutenance, recette signée, tag complaints-ml-v1.0.0"),
 }
 LABELS = {
+    PROJECT_LABEL: "0b3d91",
     "tâche": "0e8a16",
     "bug": "d73a4a",
     "data": "1d76db",
@@ -43,6 +53,10 @@ LABELS = {
     "docs": "d4c5f9",
     **{f"membre-{m}": "ededed" for m in "abcde"},
 }
+
+
+def milestone_title(key: str) -> str:
+    return f"{PROJECT_LABEL} {MILESTONES[key][0]}"
 
 
 def gh(*args: str, dry_run: bool = False, capture: bool = True) -> str:
@@ -65,7 +79,8 @@ def setup_milestones(repo: str, dry_run: bool) -> dict[str, int]:
         else {m["title"]: m["number"] for m in json.loads(gh("api", f"repos/{repo}/milestones?state=all"))}
     )
     numbers = {}
-    for key, (title, due, description) in MILESTONES.items():
+    for key, (_, due, description) in MILESTONES.items():
+        title = milestone_title(key)
         if title not in existing:
             out = gh(
                 "api",
@@ -103,11 +118,11 @@ def setup_issues(repo: str, members: dict[str, str], dry_run: bool) -> None:
                 [
                     row["description"],
                     f"**Branche** : `{row['branch']}`",
-                    f"**Responsable** : membre {row['member']} (voir docs/equipe.md)",
+                    f"**Responsable** : membre {row['member']} (voir complaints-ml/docs/equipe.md)",
                     "**Définition de « terminé »** : code, tests, documentation, entrée dans le rapport.",
                 ]
             )
-            labels = ",".join(["tâche", row["labels"], f"membre-{row['member'].lower()}"])
+            labels = ",".join([PROJECT_LABEL, "tâche", row["labels"], f"membre-{row['member'].lower()}"])
             args = [
                 "issue",
                 "create",
@@ -120,7 +135,7 @@ def setup_issues(repo: str, members: dict[str, str], dry_run: bool) -> None:
                 "--label",
                 labels,
                 "--milestone",
-                MILESTONES[row["milestone"]][0],
+                milestone_title(row["milestone"]),
             ]
             if login := members.get(row["member"]):
                 args += ["--assignee", login]
@@ -128,13 +143,16 @@ def setup_issues(repo: str, members: dict[str, str], dry_run: bool) -> None:
             print("Issue créée :", title)
 
 
+RULESET_NAME = "complaints-ml-develop"
+
+
 def protect_branches(repo: str, dry_run: bool) -> None:
-    """Ruleset : pull request relue, CI verte, pas de force push ni de suppression sur main et develop."""
+    """Ruleset sur develop : pull request relue, CI du projet verte, ni force push ni suppression."""
     ruleset = {
-        "name": "main-et-develop",
+        "name": RULESET_NAME,
         "target": "branch",
         "enforcement": "active",
-        "conditions": {"ref_name": {"include": ["refs/heads/main", "refs/heads/develop"], "exclude": []}},
+        "conditions": {"ref_name": {"include": ["refs/heads/develop"], "exclude": []}},
         "rules": [
             {"type": "deletion"},
             {"type": "non_fast_forward"},
@@ -162,7 +180,7 @@ def protect_branches(repo: str, dry_run: bool) -> None:
         ],
     }
     if dry_run:
-        print(f"gh api repos/{repo}/rulesets (ruleset main-et-develop)")
+        print(f"gh api repos/{repo}/rulesets (ruleset {RULESET_NAME})")
         return
     existing = [r["name"] for r in json.loads(gh("api", f"repos/{repo}/rulesets"))]
     if ruleset["name"] in existing:
@@ -179,9 +197,11 @@ def protect_branches(repo: str, dry_run: bool) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--repo", required=True, help="propriétaire/nom, par exemple H20-sys/complaints-ml")
+    parser.add_argument("--repo", default=DEFAULT_REPO, help=f"propriétaire/nom (défaut : {DEFAULT_REPO})")
     parser.add_argument("--members", nargs="*", default=[], help="correspondance membre=login GitHub, ex. A=alice")
-    parser.add_argument("--no-protection", action="store_true", help="ne pas créer le ruleset de protection")
+    parser.add_argument(
+        "--protect", action="store_true", help="créer le ruleset de develop (administrateur du dépôt seulement)"
+    )
     parser.add_argument("--dry-run", action="store_true", help="affiche les commandes sans rien créer")
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
@@ -193,7 +213,7 @@ def main(argv: list[str] | None = None) -> int:
     setup_labels(args.repo, args.dry_run)
     setup_milestones(args.repo, args.dry_run)
     setup_issues(args.repo, members, args.dry_run)
-    if not args.no_protection:
+    if args.protect:
         protect_branches(args.repo, args.dry_run)
     print("Configuration GitHub terminée.")
     return 0
