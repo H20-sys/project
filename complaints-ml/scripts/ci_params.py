@@ -20,7 +20,9 @@ def main() -> None:
     params["train"].update(cv_folds=2, n_jobs=2, grid={"clf__C": [0.3, 1.0]})
     params["train"]["tfidf"]["max_features"] = 20000
     params["train"]["tfidf"]["min_df"] = 2
-    (ROOT / "params.ci.yaml").write_text(yaml.safe_dump(params, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    (ROOT / "params.ci.yaml").write_text(
+        yaml.safe_dump(params, allow_unicode=True, sort_keys=False), encoding="utf-8", newline="\n"
+    )
     print("params.ci.yaml écrit")
 
 

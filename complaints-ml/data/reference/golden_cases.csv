@@ -1,0 +1,51 @@
+text,label
+"There is an account on my credit report that I never opened. I disputed it with Experian twice and they keep verifying it without any proof.",credit_reporting
+"Equifax is reporting a 90 day late payment on my auto account even though I have bank statements showing every payment was on time.",credit_reporting
+"I am a victim of identity theft. I filed a police report and an FTC report but TransUnion refuses to block the fraudulent accounts from my credit file.",credit_reporting
+"My credit score dropped 80 points because of hard inquiries I did not authorize. I never applied for credit with these companies.",credit_reporting
+"The consumer reporting agency did not complete its investigation of my dispute within 30 days as required by the Fair Credit Reporting Act.",credit_reporting
+"My credit report lists the wrong address, a wrong name and an employer I never worked for. Please correct my personal information.",credit_reporting
+"A paid off account still shows a balance on my credit report and the bureau ignores the letter from the original creditor confirming it is closed.",credit_reporting
+"I requested a copy of my consumer report and the agency never sent it, and they also refused to remove inaccurate public records.",credit_reporting
+"A debt collector keeps calling me five times a day about a debt that is not mine. I asked them to stop calling and they continue.",debt_collection
+"The collection agency refused to send me validation of the debt and still reported it as a collection account.",debt_collection
+"They threatened to have me arrested and to garnish my wages if I do not pay this old medical bill immediately.",debt_collection
+"A debt buyer is trying to collect on a debt that I already paid in full to the original creditor years ago.",debt_collection
+"The collector contacted my employer and my mother and told them about my debt, which is harassment.",debt_collection
+"I received a collection letter for a gym membership balance that is past the statute of limitations.",debt_collection
+"This company keeps sending me collection notices even after I sent a cease and desist letter by certified mail.",debt_collection
+"There is an unauthorized charge of $900 on my credit card and the issuer denied my dispute without investigating.",credit_card
+"My card company raised the APR on my credit card from 18% to 29% without notifying me.",credit_card
+"I paid my credit card bill before the due date but they still charged me a late fee and interest.",credit_card
+"The bank closed my credit card account and I lost all of my rewards points that I had earned.",credit_card
+"I was promised a 0% balance transfer offer on my new card but the statement shows interest charged on the transferred balance.",credit_card
+"My prepaid card was blocked and the company will not give me access to the money loaded on the card.",credit_card
+"I returned the merchandise but the merchant never refunded me and the credit card company refused the chargeback.",credit_card
+"The bank charged me six overdraft fees in one day on my checking account for small debit card purchases.",bank_account
+"I deposited a check three weeks ago and the bank still has a hold on the funds in my account.",bank_account
+"My savings account was closed without warning and the bank has not returned my remaining balance.",bank_account
+"Someone made fraudulent withdrawals from my checking account and the bank refuses to reimburse me.",bank_account
+"I opened a new checking account for the $300 bonus and met every requirement but the bank never paid the bonus.",bank_account
+"The branch manager froze my account and will not tell me why I cannot access my own money.",bank_account
+"The bank charges a monthly maintenance fee on my savings account even though I keep the minimum balance.",bank_account
+"My mortgage servicer misapplied my monthly payment and now says I am behind on my home loan.",mortgage
+"I applied for a loan modification three times and the servicer keeps losing my documents.",mortgage
+"The servicer started foreclosure on my house while I was in an approved forbearance plan.",mortgage
+"My escrow account shows a large shortage and my mortgage payment increased by $600 without explanation.",mortgage
+"The lender delayed my refinance closing for two months and the rate lock expired, costing me thousands.",mortgage
+"After I paid off my mortgage the bank never released the lien on my property.",mortgage
+"The servicer did not pay my homeowners insurance from escrow and the policy was cancelled.",mortgage
+"My student loan servicer put my loans in forbearance without my consent and interest kept growing.",loan
+"The auto lender repossessed my car even though I was only a few days late on my car loan payment.",loan
+"I qualified for public service loan forgiveness but the servicer says my payments do not count.",loan
+"The payday loan company charged me fees that were never disclosed and keeps debiting my account.",loan
+"The dealer added a warranty to my vehicle loan that I never agreed to and the lender refuses to remove it.",loan
+"My personal loan statement shows a higher balance than the amount in my loan agreement.",loan
+"When my car lease ended the leasing company charged me excessive wear and tear fees.",loan
+"I sent a wire transfer to my family abroad and the money was never delivered to the recipient.",money_transfer
+"I was scammed and sent money through Zelle, and the app refuses to help me get it back.",money_transfer
+"The money transfer service froze my transfer and will not refund it or tell me why.",money_transfer
+"My crypto exchange account was locked and I cannot withdraw my bitcoin.",money_transfer
+"PayPal is holding my funds for 180 days and I cannot transfer the money to my bank.",money_transfer
+"The remittance company charged an exchange rate much worse than the rate shown in the app.",money_transfer
+"Someone hacked my Cash App account and sent payments to strangers, and support never answered.",money_transfer

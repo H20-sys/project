@@ -10,8 +10,8 @@ Projet EMSI — équipe de 5, livraison le 28 décembre 2026. Voir le [cahier de
 |---|---|
 | F1 macro | **0,830** (cible du cahier des charges : 0,82) |
 | Exactitude | 0,840 |
-| Latence d'une prédiction (p50 / p95) | 5,2 ms / 6,7 ms |
-| Tests | 157 réussis, couverture 98 % |
+| Latence d'une prédiction (p50 / p95) | 4,0 ms / 5,0 ms |
+| Tests | 159 réussis, couverture 98 % |
 
 ## Architecture
 
@@ -33,15 +33,17 @@ flowchart LR
 | `ui/` | Interface Streamlit : connexion, classification, import/export CSV | D |
 | `docker/`, `docker-compose*.yml` | Images, stack de développement et de production, Nginx HTTPS | E |
 | `tests/` | Tests unitaires, données, modèle, API, sécurité, interface, intégration, charge | Tous |
-| `.github/workflows/` | CI : lint, tests, couverture, scans de sécurité, images, intégration | B |
+| `../.github/workflows/complaints-ml-*.yml` | CI (à la racine du dépôt) : lint, tests, couverture, scans de sécurité, images, intégration | B |
 | `docs/` | Documentation, rapport, décisions d'architecture | Tous |
 
 ## Démarrage rapide
 
 Prérequis : Python 3.11, Git ; Docker 24+ pour la stack complète.
 
+Le projet est le dossier `complaints-ml/` du dépôt des TP [H20-sys/project](https://github.com/H20-sys/project).
+
 ```bash
-git clone https://github.com/H20-sys/complaints-ml.git && cd complaints-ml
+git clone https://github.com/H20-sys/project.git && cd project/complaints-ml
 python -m venv .venv
 .venv\Scripts\activate                     # Windows ; Linux/macOS : source .venv/bin/activate
 pip install -r requirements.txt
