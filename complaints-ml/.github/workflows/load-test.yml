@@ -1,0 +1,52 @@
+# Test de charge à la demande (onglet Actions > Load test > Run workflow) :
+# 20 utilisateurs simultanés pendant 5 minutes ; échec si p95 >= 300 ms ou erreur 5xx.
+name: Load test
+
+on:
+  workflow_dispatch:
+    inputs:
+      duration:
+        description: Durée du test
+        default: 5m
+      users:
+        description: Utilisateurs simultanés
+        default: "20"
+
+permissions:
+  contents: read
+
+jobs:
+  locust:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Stack entraînée sur données synthétiques
+        run: |
+          pip install pyyaml==6.0.5 locust==2.48.0
+          python scripts/generate_env.py
+          # Mesure de performance : on neutralise le limiteur (testé à part, 61e requête -> 429).
+          sed -i 's/^RATE_LIMIT_PER_MINUTE=.*/RATE_LIMIT_PER_MINUTE=100000/' .env
+          python scripts/ci_params.py
+          sh scripts/generate_cert.sh localhost
+          docker compose -f docker-compose.prod.yml up -d --build --wait --wait-timeout 300
+          export UID GID=$(id -g)
+          docker compose -f docker-compose.prod.yml --profile train run --rm -e COMPLAINTS_PARAMS=params.ci.yaml train \
+            sh -c "python -m src.download && python -m src.pipeline && python -m src.registry promote"
+          bash scripts/reload_model.sh https://localhost
+      - name: Locust
+        run: |
+          set -a; . ./.env; set +a
+          mkdir -p reports/load
+          locust -f tests/load/locustfile.py --headless -u ${{ inputs.users }} -r 5 -t ${{ inputs.duration }} \
+            --host https://localhost/api --csv reports/load/locust --html reports/load/locust.html
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: rapport-charge
+          path: reports/load/
+      - if: always()
+        run: docker compose -f docker-compose.prod.yml down -v
