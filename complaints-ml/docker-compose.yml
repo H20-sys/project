@@ -45,6 +45,10 @@ services:
     env_file: .env
     environment:
       MLFLOW_TRACKING_URI: http://mlflow:5000
+      # Si MLflow ne répond pas, abandon en quelques secondes (7 essais par défaut, plusieurs minutes) :
+      # l'API démarre sans modèle (/ready en 503) au lieu de rester bloquée.
+      MLFLOW_HTTP_REQUEST_MAX_RETRIES: "3"
+      MLFLOW_HTTP_REQUEST_TIMEOUT: "10"
       ROOT_PATH: /api
     volumes:
       - feedback:/app/data/feedback
