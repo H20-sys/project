@@ -1,0 +1,27 @@
+id,member,branch,milestone,labels,title,description
+A01,A,feature/a-data-ingestion,J1,data,Acquisition des données et schéma,Télécharger l'instantané CFPB (révision et SHA-256 épinglés) ; échantillon de 100 000 réclamations plafonné à 25 % par classe ; schéma pandera ; regroupement des produits en 7 classes ; dvc add.
+A02,A,feature/a-eda-preprocessing,J2,data,"Analyse exploratoire, nettoyage, découpage","EDA (longueurs, classes, doublons) ; nettoyage idempotent (URL, masques XXXX, ponctuation) ; découpage stratifié 70/15/15 graine 42."
+A03,A,feature/a-model-training,J2,model,Entraînement et comparaison des modèles,TF-IDF + régression logistique (référence) puis LinearSVC calibré et Complement NB ; validation croisée sur le F1 macro ; au moins 10 runs MLflow comparables.
+A04,A,feature/a-model-evaluation,J3,model,"Évaluation, analyse des erreurs, fiche modèle","Métriques de test par classe ; matrice de confusion ; confusions principales ; latence ; porte de qualité (50 cas de référence, invariance) ; fiche modèle de 1 à 2 pages."
+A05,A,test/a-data-model,J4,test,Tests de données et de modèle,"Tests pandera (le pipeline s'arrête sur une règle violée) ; tests du nettoyage et du découpage ; tests du modèle (cas de référence, invariance, déterminisme)."
+B01,B,feature/b-ci-pipeline,J1,mlops,Intégration continue GitHub Actions,"Lint, tests et couverture ≥ 80 %, Bandit, pip-audit, Gitleaks, images et Trivy (0 critique), intégration Compose avec smoke test."
+B02,B,feature/b-dvc-pipeline,J2,mlops,Pipeline DVC et remote partagé,"dvc.yaml en 5 étapes ; params.yaml ; remote partagé et copie locale ; dvc repro reproduit les métriques à ± 0,01."
+B03,B,feature/b-mlflow-tracking,J2,mlops,Suivi des expériences MLflow,"Chaque run lié au commit et à la version des données ; paramètres, métriques et artefacts ; serveur MLflow avec PostgreSQL dans Docker."
+B04,B,feature/b-model-registry,J3,mlops,Registre : champion et challenger,Enregistrement automatique (challenger) ; promotion par porte de qualité ; retour arrière d'alias démontré.
+B05,B,docs/b-mlops,J4,docs,Documentation MLOps,"docs/mlops.md, décisions d'architecture (docs/adr), chapitre 6 du rapport."
+C01,C,feature/c-api-contract,J1,api,Contrat OpenAPI v0 avec modèle factice,Schémas Pydantic avec exemples ; modèle factice pour débloquer l'interface dès J1 ; docs/openapi.json versionné.
+C02,C,feature/c-fastapi,J2,api,"Application FastAPI : routes, erreurs, journaux","/health, /ready, /v1/predict, /v1/predict/batch, /v1/model/info, /v1/feedback ; erreurs normalisées ; journaux JSON avec request_id, sans texte de réclamation."
+C03,C,feature/c-jwt-security,J3,security,"JWT, rôles et limitation de débit","JWT 30 min, argon2, rôles user et admin, 60 requêtes/min par utilisateur, limite de connexion, corps ≤ 1 Mo, CORS restreint."
+C04,C,feature/c-model-serving,J3,api,Servir le modèle champion,Chargement de l'alias champion depuis MLflow ; /v1/admin/reload sans redémarrage ; 503 tant qu'aucun modèle n'est chargé.
+C05,C,test/c-api-security,J4,security,Tests d'API et de sécurité,"Tests 200/401/403/413/422/429, contrat OpenAPI, CORS ; checklist OWASP API Top 10 (docs/securite.md)."
+D01,D,feature/d-streamlit,J1,ui,Client de l'API et maquette,Client HTTP de l'API avec messages d'erreur en français ; maquette des écrans.
+D02,D,feature/d-login,J3,ui,"Connexion, navigation, déconnexion",Écran de connexion ; session de 30 minutes ; retour à la connexion sur 401.
+D03,D,feature/d-prediction,J3,ui,Classification unitaire,"Classe prédite, confiance, 3 classes les plus probables ; signalement d'une mauvaise classe ; guide utilisateur."
+D04,D,feature/d-csv-import-export,J4,ui,Import et export CSV,"Import CSV, choix de la colonne, classification par lots de 100 avec progression, export du résultat ; page Modèle."
+D05,D,test/d-interface,J4,test,Tests d'interface et recette,Tests Streamlit AppTest ; grille de recette déroulée par un testeur extérieur.
+E01,E,feature/e-dockerfiles,J1,docker,Dockerfiles,"Images multi-étapes, utilisateur non root, versions épinglées : api, ui, train, mlflow."
+E02,E,feature/e-docker-compose,J3,docker,Docker Compose développement et production,"Stack complète avec healthchecks ; production durcie (lecture seule, cap_drop, réseau interne, limites mémoire)."
+E03,E,feature/e-nginx-https,J4,docker,Reverse proxy Nginx et HTTPS,"TLS 1.2/1.3, HSTS, en-têtes de sécurité, redirection HTTP ; certificat autosigné ou Let's Encrypt."
+E04,E,test/e-integration-load,J4,test,Tests d'intégration et de charge,Smoke test ; tests d'intégration à travers Nginx ; Locust : p95 < 300 ms et 0 erreur 5xx.
+E05,E,docs/e-deployment,J4,docs,Procédure de déploiement,"docs/deploiement.md en 10 étapes, dépannage, sauvegarde et restauration ; validée par une personne extérieure en 30 min ou moins."
+T01,B,release/v1.0,J5,docs,"Rapport, soutenance et livraison v1.0.0","Assemblage du rapport (30 à 40 pages), présentation, vidéo de secours, recette signée, tag v1.0.0."
