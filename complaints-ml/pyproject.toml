@@ -1,0 +1,47 @@
+[project]
+name = "complaints-ml"
+version = "0.1.0"
+description = "Classification automatique des réclamations clients : données, modèle, API, interface, déploiement."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["data", "models", "reports", "mlruns", "mlartifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = [
+    "RUF001", "RUF002", "RUF003",  # caractères français (apostrophes, espaces insécables) voulus
+    "S101",                        # assert dans les tests
+]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Body"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108", "S311", "B017"]
+"scripts/**" = ["S"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+markers = [
+    "slow: tests plus longs (MLflow, entraînement)",
+    "real_model: vérifie le modèle réellement entraîné (models/model.joblib), ignoré s'il est absent",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::FutureWarning",
+    "ignore::UserWarning:mlflow.*",
+]
+
+[tool.coverage.run]
+source = ["src", "api"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_lines = ["pragma: no cover", "if __name__ == .__main__.:"]

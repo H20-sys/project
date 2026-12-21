@@ -1,0 +1,2 @@
+# Installation complète pour le développement : pip install -r requirements.txt
+-r requirements/dev.txt
