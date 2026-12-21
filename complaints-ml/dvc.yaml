@@ -1,0 +1,102 @@
+# Pipeline en 5 étapes. `dvc repro` ne relance que ce qui a changé (code, données ou params.yaml).
+# Les données brutes (data/raw/complaints.csv) sont versionnées par `dvc add` et vivent dans le remote DVC.
+stages:
+  ingest:
+    desc: Ingestion, validation du schéma (pandera) et regroupement des produits en classes
+    cmd: python -m src.ingest
+    deps:
+      - src/ingest.py
+      - src/schema.py
+      - src/labels.py
+      - data/raw/complaints.csv
+    params:
+      - ingest
+      - classes
+    outs:
+      - data/interim/ingested.parquet
+    metrics:
+      - reports/ingest_stats.json:
+          cache: false
+
+  clean:
+    desc: Nettoyage (casse, URL, masques XXXX, ponctuation) et suppression des doublons
+    cmd: python -m src.cleaning
+    deps:
+      - src/cleaning.py
+      - data/interim/ingested.parquet
+    params:
+      - clean
+    outs:
+      - data/processed/clean.parquet
+    metrics:
+      - reports/clean_stats.json:
+          cache: false
+
+  split:
+    desc: Découpage stratifié 70 / 15 / 15, graine fixe
+    cmd: python -m src.split
+    deps:
+      - src/split.py
+      - src/schema.py
+      - data/processed/clean.parquet
+    params:
+      - seed
+      - split
+    outs:
+      - data/processed/train.parquet
+      - data/processed/val.parquet
+      - data/processed/test.parquet
+    metrics:
+      - reports/split_stats.json:
+          cache: false
+
+  train:
+    desc: TF-IDF + classifieur, sélection par validation croisée (F1 macro), run MLflow
+    cmd: python -m src.train
+    deps:
+      - src/train.py
+      - src/features.py
+      - src/cleaning.py
+      - src/tracking.py
+      - data/processed/train.parquet
+      - data/processed/val.parquet
+    params:
+      - seed
+      - train
+      - mlflow
+    outs:
+      - models/model.joblib
+      - models/model_info.json:
+          cache: false
+    metrics:
+      - reports/train.json:
+          cache: false
+      - reports/cv_results.json:
+          cache: false
+
+  evaluate:
+    desc: Évaluation sur le jeu de test, analyse des erreurs, enregistrement dans le registre MLflow
+    cmd: python -m src.evaluate
+    deps:
+      - src/evaluate.py
+      - models/model.joblib
+      - models/model_info.json
+      - data/processed/test.parquet
+    params:
+      - evaluate
+      - mlflow
+    outs:
+      - models/evaluation.json:
+          cache: false
+      - reports/per_class.json:
+          cache: false
+      - reports/errors.json:
+          cache: false
+      - reports/confusion_matrix.json:
+          cache: false
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    plots:
+      - reports/confusion_matrix.png:
+          cache: false
