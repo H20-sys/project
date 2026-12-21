@@ -28,5 +28,5 @@ USER app
 EXPOSE 5000
 HEALTHCHECK --interval=15s --timeout=5s --start-period=40s --retries=5 \
     CMD ["python", "-c", "import urllib.request, sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3).status == 200 else 1)"]
-# MLFLOW_BACKEND_STORE_URI (postgresql://...) est fourni par docker compose à partir du fichier .env.
+# MLFLOW_BACKEND_STORE_URI (postgresql+psycopg2://...) est fourni par docker compose à partir du fichier .env.
 CMD ["sh", "-c", "exec mlflow server --backend-store-uri \"$MLFLOW_BACKEND_STORE_URI\" --artifacts-destination /mlartifacts --serve-artifacts --host 0.0.0.0 --port 5000 --allowed-hosts \"$MLFLOW_ALLOWED_HOSTS\""]

@@ -32,7 +32,8 @@ services:
     build: { context: ., dockerfile: docker/mlflow.Dockerfile }
     image: ${REGISTRY:-complaints-ml}/mlflow:${IMAGE_TAG:-1.0.0}
     environment:
-      MLFLOW_BACKEND_STORE_URI: postgresql://${POSTGRES_USER:-mlflow}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-mlflow}
+      # Pilote explicite : depuis SQLAlchemy 2.1, « postgresql:// » choisit psycopg 3, absent de l'image.
+      MLFLOW_BACKEND_STORE_URI: postgresql+psycopg2://${POSTGRES_USER:-mlflow}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-mlflow}
     volumes:
       - mlartifacts:/mlartifacts
     read_only: true
