@@ -125,17 +125,19 @@ bash scripts/reload_model.sh                  # l'API recharge le champion, sans
 
 ## Intégration continue : GitHub Actions
 
-`.github/workflows/ci.yml`, à chaque push et pull request vers `main` et `develop` :
+`.github/workflows/complaints-ml-ci.yml`, à la racine du dépôt des TP : GitHub ne lit les workflows qu'à cet
+endroit. Il s'exécute dans `complaints-ml/`, à chaque push et pull request vers `main` et `develop` qui modifie
+ce dossier (les TP de la classe ne le déclenchent pas) :
 
 | Job | Contenu | Bloquant |
 |---|---|---|
 | `lint` | `ruff check`, `ruff format --check` | Oui |
 | `test` | Tous les tests, couverture ≥ 80 % (`src`, `api`) ; pipeline complet sur données synthétiques | Oui |
-| `security` | Bandit, pip-audit (chaque fichier de dépendances), Gitleaks (tout l'historique) | Oui |
+| `security` | Bandit, pip-audit (chaque fichier de dépendances), Gitleaks (tout l'historique de `complaints-ml/`) | Oui |
 | `images` | Construction des 4 images (cache GitHub), Trivy : 0 vulnérabilité critique ; rapport des hautes | Oui |
 | `integration` | Stack de production complète, entraînement dans le job `train`, promotion, rechargement, smoke test, tests d'intégration à travers Nginx | Oui |
 
-`.github/workflows/load-test.yml` (déclenchement manuel) : stack complète puis Locust (20 utilisateurs
+`.github/workflows/complaints-ml-load-test.yml` (déclenchement manuel) : stack complète puis Locust (20 utilisateurs
 simultanés pendant 5 minutes par défaut, réglables) ; échec si p95 ≥ 300 ms ou si une erreur 5xx apparaît. Le rapport HTML est publié en artefact.
 
 La CI utilise `params.ci.yaml` (`python scripts/ci_params.py`) : données synthétiques et grille réduite pour

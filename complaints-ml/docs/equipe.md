@@ -38,7 +38,7 @@ corrections, rapport).
 | `feature/b-dvc-pipeline` | Pipeline DVC en 5 étapes, remote partagé | `dvc.yaml`, `params.yaml`, `src/pipeline.py` |
 | `feature/b-mlflow-tracking` | Suivi MLflow : runs liés au commit et aux données | `src/tracking.py` |
 | `feature/b-model-registry` | Registre : alias `champion` / `challenger`, promotion, retour arrière | `src/registry.py` |
-| `feature/b-ci-pipeline` | GitHub Actions : lint, tests, scans, images, intégration | `.github/workflows/` |
+| `feature/b-ci-pipeline` | GitHub Actions : lint, tests, scans, images, intégration | `.github/workflows/complaints-ml-*.yml` (racine) |
 | `docs/b-mlops` | Documentation MLOps, décision sur les données, organisation GitHub | `docs/mlops.md`, `docs/adr/`, `scripts/github_setup.py` |
 
 ### C — Backend et sécurité
