@@ -21,20 +21,20 @@ Toutes les configurations sont entraînées sur les mêmes 66 073 réclamations 
 
 | Rang | Représentation | Modèle | Hyperparamètre | F1 macro (val.) | Exactitude | Entraînement | Latence p95 |
 |---|---|---|---|---|---|---|---|
-| 1 | Bigrammes | **LinearSVC** | C = 0,3 | **0,8286** | 0,8405 | 15 s | 4,9 ms |
-| 2 | Bigrammes | LinearSVC sans pondération | C = 0,3 | 0,8285 | 0,8407 | 14 s | 5,0 ms |
-| 3 | Bigrammes | LinearSVC | C = 1 | 0,8278 | 0,8412 | 24 s | 5,7 ms |
-| 4 | Bigrammes | Régression logistique | C = 3 | 0,8246 | 0,8378 | 72 s | 2,1 ms |
-| 5 | Bigrammes | Régression logistique | C = 10 | 0,8243 | 0,8385 | 106 s | 2,0 ms |
-| 6 | Unigrammes | LinearSVC | C = 0,3 | 0,8230 | 0,8348 | 20 s | 4,4 ms |
-| 7 | Bigrammes | LinearSVC | C = 0,1 | 0,8214 | 0,8335 | 12 s | 5,0 ms |
-| 8 | Bigrammes | Régression logistique | C = 1 | 0,8191 | 0,8323 | 63 s | 2,1 ms |
-| 9 | Unigrammes | Régression logistique | C = 3 | 0,8119 | 0,8262 | 12 s | 1,4 ms |
-| 10 | Bigrammes | Complement NB | α = 0,1 | 0,7904 | 0,8127 | 0,4 s | 6,5 ms |
-| 11 | Bigrammes | Complement NB | α = 0,3 | 0,7889 | 0,8125 | 0,4 s | 6,3 ms |
+| 1 | Bigrammes | **LinearSVC** | C = 0,3 | **0,8286** | 0,8405 | 16 s | 5,3 ms |
+| 2 | Bigrammes | LinearSVC sans pondération | C = 0,3 | 0,8285 | 0,8407 | 17 s | 5,1 ms |
+| 3 | Bigrammes | LinearSVC | C = 1 | 0,8278 | 0,8412 | 29 s | 5,1 ms |
+| 4 | Bigrammes | Régression logistique | C = 3 | 0,8246 | 0,8378 | 75 s | 2,3 ms |
+| 5 | Bigrammes | Régression logistique | C = 10 | 0,8243 | 0,8385 | 111 s | 2,8 ms |
+| 6 | Unigrammes | LinearSVC | C = 0,3 | 0,8230 | 0,8348 | 19 s | 4,5 ms |
+| 7 | Bigrammes | LinearSVC | C = 0,1 | 0,8214 | 0,8335 | 14 s | 5,1 ms |
+| 8 | Bigrammes | Régression logistique | C = 1 | 0,8191 | 0,8323 | 62 s | 2,2 ms |
+| 9 | Unigrammes | Régression logistique | C = 3 | 0,8119 | 0,8262 | 12 s | 1,5 ms |
+| 10 | Bigrammes | Complement NB | α = 0,1 | 0,7904 | 0,8127 | 0,4 s | 6,0 ms |
+| 11 | Bigrammes | Complement NB | α = 0,3 | 0,7889 | 0,8125 | 0,4 s | 5,9 ms |
 | 12 | Unigrammes | Complement NB | α = 0,3 | 0,7730 | 0,7959 | 0,1 s | 2,2 ms |
 
-*Tableau 3.2 — Les durées d'entraînement excluent la vectorisation (34 s en bigrammes, 16 s en unigrammes).
+*Tableau 3.2 — Les durées d'entraînement excluent la vectorisation (31 s en bigrammes, 17 s en unigrammes).
 La latence est mesurée pour une réclamation, nettoyage compris. Le LinearSVC est calibré (3 plis), ce qui
 multiplie son temps d'entraînement et sa latence.*
 
