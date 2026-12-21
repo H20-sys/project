@@ -18,6 +18,8 @@ ENV PATH=/opt/venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \
     HOME=/tmp \
     MLFLOW_DISABLE_AGENT_HINT=1 \
+    MLFLOW_WORKERS=2 \
+    MLFLOW_SERVER_ENABLE_JOB_EXECUTION=false \
     MLFLOW_ALLOWED_HOSTS="mlflow,mlflow:5000,localhost,localhost:5000,127.0.0.1,127.0.0.1:5000"
 RUN python -m pip uninstall -y pip setuptools wheel || true \
     && groupadd --system --gid 10001 app \
@@ -29,4 +31,7 @@ EXPOSE 5000
 HEALTHCHECK --interval=15s --timeout=5s --start-period=40s --retries=5 \
     CMD ["python", "-c", "import urllib.request, sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3).status == 200 else 1)"]
 # MLFLOW_BACKEND_STORE_URI (postgresql+psycopg2://...) est fourni par docker compose à partir du fichier .env.
-CMD ["sh", "-c", "exec mlflow server --backend-store-uri \"$MLFLOW_BACKEND_STORE_URI\" --artifacts-destination /mlartifacts --serve-artifacts --host 0.0.0.0 --port 5000 --allowed-hosts \"$MLFLOW_ALLOWED_HOSTS\""]
+# Mémoire (limite 1 Go) : par défaut, MLflow 3.19 lance 4 workers et une dizaine de processus de tâches
+# (huey, environ 130 Mo chacun, pour les fonctions d'IA générative inutilisées ici) : ils étaient tués en
+# boucle. Avec 2 workers et les tâches désactivées : environ 650 Mo.
+CMD ["sh", "-c", "exec mlflow server --backend-store-uri \"$MLFLOW_BACKEND_STORE_URI\" --artifacts-destination /mlartifacts --serve-artifacts --host 0.0.0.0 --port 5000 --workers \"$MLFLOW_WORKERS\" --allowed-hosts \"$MLFLOW_ALLOWED_HOSTS\""]
