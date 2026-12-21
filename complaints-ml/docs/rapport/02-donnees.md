@@ -98,5 +98,5 @@ modèle : l'API applique exactement le même traitement qu'à l'entraînement.
 | **Jeu propre** | **94 390** |
 
 Le jeu propre est découpé de façon **stratifiée** (graine 42) : 66 073 réclamations pour l'entraînement
-(70 %), 14 159 pour la validation (15 %) et 14 159 pour le test (15 %). Le jeu de test n'est utilisé qu'une
+(70 %), 14 158 pour la validation (15 %) et 14 159 pour le test (15 %). Le jeu de test n'est utilisé qu'une
 fois, pour l'évaluation finale.

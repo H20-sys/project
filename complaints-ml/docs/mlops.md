@@ -24,7 +24,7 @@ flowchart LR
 | Tous les paramètres (graine, découpage, grille, seuils) | `params.yaml` |
 | Empreintes de la dernière exécution | `dvc.lock` (versionné) |
 | Données brutes (100 000 réclamations, 119 Mo) | `data/raw/complaints.csv.dvc` (le fichier est dans le remote) |
-| Remote | `local` : `../complaints-ml-dvc-remote` (à remplacer par le remote partagé, voir ci-dessous) |
+| Remote | `local` : dossier `complaints-ml-dvc-remote` placé à côté du dossier `project` (copie de secours sur la machine de B) ; à compléter par le remote partagé, voir ci-dessous |
 
 ### Commandes
 

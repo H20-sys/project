@@ -5,7 +5,7 @@
 Le projet livre un service complet de classification de réclamations, de la donnée brute à l'interface :
 
 - un modèle TF-IDF + LinearSVC calibré qui atteint un **F1 macro de 0,830** sur 14 159 réclamations jamais
-  vues, au-dessus de la cible de 0,82, avec une prédiction en moins de 7 ms ;
+  vues, au-dessus de la cible de 0,82, avec une prédiction en 5 ms au plus (p95) ;
 - une API sécurisée (JWT, rôles, limitation de débit, OWASP API Top 10) et une interface utilisable sans
   connaissance technique ;
 - une chaîne MLOps où chaque modèle en production est relié au code, aux données et aux paramètres qui l'ont

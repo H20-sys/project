@@ -25,7 +25,7 @@ class FeedbackStore:
         entry = {"id": uuid.uuid4().hex, "stored_at": now.isoformat(timespec="seconds"), **record}
         with self._lock:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            with open(self.path, "a", encoding="utf-8") as handle:
+            with open(self.path, "a", encoding="utf-8", newline="\n") as handle:
                 handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
         if self._last_purge is None or now - self._last_purge > timedelta(days=1):
             self.purge(now)
@@ -50,7 +50,7 @@ class FeedbackStore:
                 else:
                     removed += 1
             if removed:
-                self.path.write_text("".join(f"{line}\n" for line in kept), encoding="utf-8")
+                self.path.write_text("".join(f"{line}\n" for line in kept), encoding="utf-8", newline="\n")
             return removed
 
     def count(self) -> int:

@@ -40,7 +40,7 @@ def run(params: dict | None = None) -> dict:
         part.to_parquet(ensure_parent(out_dir / f"{name}.parquet"), index=False)
         stats[name] = {"rows": len(part), "class_counts": part["label"].value_counts().to_dict()}
     ensure_parent(reports_dir(params) / "split_stats.json").write_text(
-        json.dumps(stats, indent=2, sort_keys=True), encoding="utf-8"
+        json.dumps(stats, indent=2, sort_keys=True), encoding="utf-8", newline="\n"
     )
     logger.info("Découpage : %s", {k: v["rows"] for k, v in stats.items()})
     return stats
