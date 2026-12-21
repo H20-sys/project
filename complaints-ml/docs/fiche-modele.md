@@ -24,7 +24,7 @@
 - **Classes** : 20 intitulés de produits CFPB (anciens et actuels) regroupés en 7 classes ; 2 produits trop hétérogènes sont exclus (`params.yaml`, `classes`).
 - **Nettoyage** : minuscules, accents retirés, URL, courriels, dates masquées et masques `XXXX` supprimés,
   montants remplacés par un jeton ; 13 textes trop courts et 5 597 doublons retirés, soit 94 390 réclamations.
-- **Découpage stratifié** : 66 073 pour l'entraînement (70 %), 14 159 pour la validation (15 %) et 14 159 pour
+- **Découpage stratifié** : 66 073 pour l'entraînement (70 %), 14 158 pour la validation (15 %) et 14 159 pour
   le test (15 %).
 
 | Classe | Libellé | Entraînement | Test |
@@ -45,7 +45,7 @@
 | F1 pondéré | 0,839 | |
 | Exactitude | 0,840 | |
 | F1 macro en validation croisée (entraînement) | 0,821 | |
-| Latence d'une prédiction, p50 / p95 | 5,2 ms / 6,7 ms | API : p95 < 300 ms |
+| Latence d'une prédiction, p50 / p95 | 4,0 ms / 5,0 ms | API : p95 < 300 ms |
 | Cas de référence (50 réclamations écrites à la main) | 50 / 50 | ≥ 80 % |
 | Invariance (casse, espaces, ponctuation, URL, masques) | 100 % | 100 % |
 

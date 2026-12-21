@@ -24,8 +24,10 @@ dans le remote DVC ; Git ne contient que leurs empreintes (`data/raw/complaints.
 | train (grille de 3 valeurs de C, validation croisée à 3 plis, calibration) | 2 min 49 s |
 | evaluate (test, latence, enregistrement MLflow) | environ 20 s |
 
-**Reproductibilité.** Toutes les sources d'aléa dépendent de `seed: 42`. **À compléter (B)** : exécution de
-`dvc repro` sur une machine vierge et sortie de `dvc metrics diff` (critère : ± 0,01).
+**Reproductibilité.** Toutes les sources d'aléa dépendent de `seed: 42`. Premier contrôle : après la
+régénération des données brutes (passage des fins de ligne en LF), `dvc repro` a relancé les 5 étapes et
+redonné exactement les mêmes métriques (F1 macro de test 0,829744 avant et après). **À compléter (B)** :
+même contrôle sur une machine vierge, avec la sortie de `dvc metrics diff` (critère : ± 0,01).
 
 ## 6.2 Suivi des expériences (MLflow)
 
@@ -48,23 +50,33 @@ Le registre MLflow `complaint-classifier` gère les versions par **alias** :
 
 La porte de qualité (`python -m src.registry promote`) exige : F1 macro au-dessus du seuil **et**
 strictement supérieur au champion actuel ; au moins 80 % de réussite sur 50 cas de référence écrits à la
-main ; 100 % d'invariance (casse, espaces, ponctuation, URL, masques) ; prédictions déterministes. Pour le
-modèle livré :
+main ; 100 % d'invariance (casse, espaces, ponctuation, URL, masques, apostrophes) ; prédictions
+déterministes.
+
+**Cycle de vie démontré** sur le registre local (21 décembre 2026, sorties de `src.registry`) :
+
+| Étape | Commande | Résultat |
+|---|---|---|
+| 1. Modèle de référence | `src.train` + `src.evaluate` (régression logistique, C = 3) | Version 1, F1 test 0,8260, alias `challenger` |
+| 2. Promotion de la référence | `src.registry promote` | Porte franchie (50/50, invariance 100 %) : v1 `champion` |
+| 3. Modèle retenu | `dvc repro` (LinearSVC calibré) | Version 2, F1 test 0,8297, alias `challenger` |
+| 4. Promotion | `src.registry promote` | 0,8297 > 0,8260 : v2 `champion`, tag `previous_champion = 1` |
+| 5. Retour arrière | `src.registry rollback` | `champion` : v2 -> v1 ; 13 s pour `rollback` puis `status` |
+| 6. Retour à la version 2 | `src.registry promote --version 2` | v2 `champion` |
 
 ```
-candidate: 1   f1_macro: 0.8297   golden_accuracy: 1.0   invariance_rate: 1.0   deterministic: true
-passed: true   promoted: true
+$ python -m src.registry rollback
+INFO Alias champion : v2 -> v1
+{"from": "2", "to": "1"}
+$ python -m src.registry status
+[{"version": "1", "aliases": ["champion"],   "f1_macro_test": "0.8260", "run_id": "2dbe682e…"},
+ {"version": "2", "aliases": ["challenger"], "f1_macro_test": "0.8297", "run_id": "37854a87…"}]
 ```
 
-Le **retour arrière** réaffecte l'alias `champion` à la version précédente, mémorisée dans le tag
-`previous_champion`, puis l'API recharge le modèle sans redémarrage :
+En production, `bash scripts/reload_model.sh` fait ensuite servir la version restaurée par l'API, sans
+redémarrage. Chaque version est reliée à son run, donc au commit Git et à la version des données.
 
-```bash
-python -m src.registry rollback && bash scripts/reload_model.sh
-```
-
-**À compléter (B)** : démonstration du retour arrière sur le registre de démonstration (sortie de
-`status` avant et après, durée mesurée).
+**À compléter (B)** : capture de la page du modèle dans l'interface MLflow (versions et alias).
 
 **Format du modèle.** MLflow enregistre le modèle au format **skops**, qui n'exécute pas de code
 arbitraire au chargement : seuls les types déclarés (scikit-learn et le code du projet) sont admis, et
