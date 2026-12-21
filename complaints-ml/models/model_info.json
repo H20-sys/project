@@ -1,0 +1,27 @@
+{
+  "model": "linearsvc",
+  "best_params": {
+    "clf__estimator__C": 0.3
+  },
+  "classes": [
+    "bank_account",
+    "credit_card",
+    "credit_reporting",
+    "debt_collection",
+    "loan",
+    "money_transfer",
+    "mortgage"
+  ],
+  "trained_at": "2026-12-21T20:02:21+00:00",
+  "rows_train": 66073,
+  "metrics": {
+    "f1_macro_val": 0.8285606444756277,
+    "accuracy_val": 0.840514196920469
+  },
+  "git_commit": "unknown",
+  "data_version": "0129b7200ded3748623cb35404799f63",
+  "mlflow": {
+    "run_id": "67e1154448384d2d80649d0789523234",
+    "model_uri": "models:/m-d4eee933514940f2a67968c5119a8785"
+  }
+}

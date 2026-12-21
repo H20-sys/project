@@ -1,0 +1,110 @@
+[
+  {
+    "run": "tfidf=bigrams-model=linearsvc-C=0.3",
+    "f1_macro_val": 0.8285606444756277,
+    "accuracy_val": 0.840514196920469,
+    "fit_time_s": 14.478535800000373,
+    "latency_p50_ms": 3.8880500001141627,
+    "latency_p95_ms": 4.934765000120933,
+    "vectorize_time_s": 34.39482629999975
+  },
+  {
+    "run": "tfidf=bigrams-model=linearsvc-C=0.3-class_weight=None",
+    "f1_macro_val": 0.8285204231205177,
+    "accuracy_val": 0.8407260912558271,
+    "fit_time_s": 14.174348099999861,
+    "latency_p50_ms": 3.8890999996965547,
+    "latency_p95_ms": 4.9984549998725925,
+    "vectorize_time_s": 34.39482629999975
+  },
+  {
+    "run": "tfidf=bigrams-model=linearsvc-C=1.0",
+    "f1_macro_val": 0.8278177608639945,
+    "accuracy_val": 0.8412205113716626,
+    "fit_time_s": 23.485907700000098,
+    "latency_p50_ms": 4.608700000062527,
+    "latency_p95_ms": 5.71327000011479,
+    "vectorize_time_s": 34.39482629999975
+  },
+  {
+    "run": "tfidf=bigrams-model=logreg-C=3.0",
+    "f1_macro_val": 0.8245931565313759,
+    "accuracy_val": 0.8378302020059331,
+    "fit_time_s": 72.18126350000011,
+    "latency_p50_ms": 1.0847999999441527,
+    "latency_p95_ms": 2.0660049999378316,
+    "vectorize_time_s": 34.39482629999975
+  },
+  {
+    "run": "tfidf=bigrams-model=logreg-C=10.0",
+    "f1_macro_val": 0.8243341684781408,
+    "accuracy_val": 0.8385365164571267,
+    "fit_time_s": 105.80516200000011,
+    "latency_p50_ms": 1.081150000118214,
+    "latency_p95_ms": 1.953270000058182,
+    "vectorize_time_s": 34.39482629999975
+  },
+  {
+    "run": "tfidf=unigrams-model=linearsvc-C=0.3",
+    "f1_macro_val": 0.8229670209232641,
+    "accuracy_val": 0.8347930498658003,
+    "fit_time_s": 19.63217349999968,
+    "latency_p50_ms": 3.702149999980975,
+    "latency_p95_ms": 4.352500000072723,
+    "vectorize_time_s": 16.455872700000327
+  },
+  {
+    "run": "tfidf=bigrams-model=linearsvc-C=0.1",
+    "f1_macro_val": 0.8213949313489601,
+    "accuracy_val": 0.8334510524085322,
+    "fit_time_s": 12.033199500000137,
+    "latency_p50_ms": 3.9607999999589083,
+    "latency_p95_ms": 5.041625000194472,
+    "vectorize_time_s": 34.39482629999975
+  },
+  {
+    "run": "tfidf=bigrams-model=logreg-C=1.0",
+    "f1_macro_val": 0.8190998096062377,
+    "accuracy_val": 0.832250317841503,
+    "fit_time_s": 62.85226890000013,
+    "latency_p50_ms": 1.0760500001651963,
+    "latency_p95_ms": 2.119250000168904,
+    "vectorize_time_s": 34.39482629999975
+  },
+  {
+    "run": "tfidf=unigrams-model=logreg-C=3.0",
+    "f1_macro_val": 0.8118649221141067,
+    "accuracy_val": 0.8261760135612375,
+    "fit_time_s": 12.205744400000185,
+    "latency_p50_ms": 0.8592500000759173,
+    "latency_p95_ms": 1.4296999999032778,
+    "vectorize_time_s": 16.455872700000327
+  },
+  {
+    "run": "tfidf=bigrams-model=complement_nb-alpha=0.1",
+    "f1_macro_val": 0.7904476742017559,
+    "accuracy_val": 0.8126854075434383,
+    "fit_time_s": 0.39370469999994384,
+    "latency_p50_ms": 5.360650000056921,
+    "latency_p95_ms": 6.528459999753977,
+    "vectorize_time_s": 34.39482629999975
+  },
+  {
+    "run": "tfidf=bigrams-model=complement_nb-alpha=0.3",
+    "f1_macro_val": 0.7889487218784891,
+    "accuracy_val": 0.8125441446531996,
+    "fit_time_s": 0.401203699999769,
+    "latency_p50_ms": 5.230350000147155,
+    "latency_p95_ms": 6.254650000096262,
+    "vectorize_time_s": 34.39482629999975
+  },
+  {
+    "run": "tfidf=unigrams-model=complement_nb-alpha=0.3",
+    "f1_macro_val": 0.7730218801286467,
+    "accuracy_val": 0.795875123605029,
+    "fit_time_s": 0.09288139999989653,
+    "latency_p50_ms": 1.5567999998893356,
+    "latency_p95_ms": 2.248619999636503,
+    "vectorize_time_s": 16.455872700000327
+  }
+]
