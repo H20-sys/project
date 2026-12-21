@@ -1,0 +1,15 @@
+# API FastAPI (image docker/api.Dockerfile) : prédiction seulement, jamais d'entraînement
+fastapi==0.168.4
+uvicorn[standard]==0.58.0
+pydantic==2.14.4
+pyjwt==2.15.1
+argon2-cffi==25.1.0
+python-multipart==0.0.37
+mlflow-skinny==3.19.0
+numpy==2.4.6
+pandas==3.1.2
+scipy==1.17.1
+scikit-learn==1.9.1
+skops==0.16.0
+joblib==1.6.0
+pyyaml==6.0.5

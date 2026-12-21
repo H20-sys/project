@@ -1,0 +1,4 @@
+# Interface Streamlit (image docker/ui.Dockerfile) : elle n'appelle que l'API
+streamlit==1.68.0
+httpx==0.29.0
+pandas==3.1.2

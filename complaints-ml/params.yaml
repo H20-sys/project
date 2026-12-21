@@ -1,0 +1,121 @@
+# Paramètres du pipeline DVC : toute valeur qui change un résultat vit ici.
+# Modifier une valeur puis lancer `dvc repro` relance uniquement les étapes concernées.
+
+seed: 42
+reports_dir: reports          # métriques, figures et statistiques de chaque étape
+
+# --- Source des données -------------------------------------------------------
+# La CFPB a cessé de publier les textes des réclamations en août 2026 (voir
+# docs/adr/001-source-des-donnees.md). On utilise l'instantané public CC0
+# publié sur Hugging Face avant ce retrait, figé à une révision précise.
+download:
+  source: huggingface            # huggingface | synthetic
+  hf_dataset: BEE-spoke-data/consumer-finance-complaints
+  hf_config: has-text
+  hf_revision: 088cc7308d4afc2a880f2329d08e2f7a09188ec6
+  # Fichier -> empreinte SHA-256 publiée par Hugging Face (vérifiée après téléchargement)
+  hf_files:
+    has-text/train-00000-of-00003.parquet: 60902c32f0a6b3db25a378570d421765d0a15ced396c0c471a9d60e49b38d833
+    has-text/train-00001-of-00003.parquet: 367c06699e95a391916b4e73685112b3fe2d1242f9160654dcb995a73908a4e4
+    has-text/train-00002-of-00003.parquet: c9ad758d64795e780ef6b1f6a1367b7e18877db0a6be530a50777c2d205d8127
+  cache_dir: data/external/has-text
+  sample_size: 100000
+  # Plafond de la part d'une classe dans l'échantillon : sans lui, le rapport
+  # de crédit représenterait plus de la moitié des textes.
+  max_class_share: 0.25
+  synthetic_size: 6000
+  output: data/raw/complaints.csv
+
+# --- Regroupement des produits CFPB en classes (figé après l'EDA) ---
+# Classe -> produits CFPB. Un produit absent de ces listes, ou listé dans excluded, est exclu du jeu.
+# (Clés courtes : DVC recopie ces paramètres dans dvc.lock et y coupe les clés trop longues.)
+classes:
+  groups:
+    credit_reporting:
+      - "Credit reporting, credit repair services, or other personal consumer reports"
+      - "Credit reporting or other personal consumer reports"
+      - "Credit reporting"
+      - "Credit repair services"
+    debt_collection:
+      - "Debt collection"
+    credit_card:
+      - "Credit card or prepaid card"
+      - "Credit card"
+      - "Prepaid card"
+    bank_account:
+      - "Checking or savings account"
+      - "Bank account or service"
+    mortgage:
+      - "Mortgage"
+    loan:
+      - "Student loan"
+      - "Vehicle loan or lease"
+      - "Payday loan, title loan, or personal loan"
+      - "Payday loan, title loan, personal loan, or advance loan"
+      - "Consumer Loan"
+      - "Payday loan"
+    money_transfer:
+      - "Money transfer, virtual currency, or money service"
+      - "Money transfers"
+      - "Virtual currency"
+  excluded:
+    - "Debt or credit management"
+    - "Other financial service"
+
+# --- Étape 1 : ingestion et validation -----------------------------------------
+ingest:
+  input: data/raw/complaints.csv
+  output: data/interim/ingested.parquet
+  min_text_length: 10
+  max_text_length: 20000
+
+# --- Étape 2 : nettoyage ---------------------------------------------------------
+clean:
+  input: data/interim/ingested.parquet
+  output: data/processed/clean.parquet
+  min_clean_length: 10
+  drop_duplicates: true
+
+# --- Étape 3 : découpage stratifié 70 / 15 / 15 ---------------------------------
+split:
+  input: data/processed/clean.parquet
+  output_dir: data/processed
+  train: 0.70
+  val: 0.15
+  test: 0.15
+
+# --- Étape 4 : entraînement et sélection par validation croisée -------------------
+train:
+  model: linearsvc               # logreg | linearsvc | complement_nb
+  cv_folds: 3
+  # Grille explorée par GridSearchCV (score : F1 macro)
+  grid:
+    clf__C: [0.1, 0.3, 1.0]
+  tfidf:
+    max_features: 200000
+    ngram_range: [1, 2]
+    min_df: 3
+    max_df: 0.9
+    sublinear_tf: true
+  class_weight: balanced
+  calibration_cv: 3
+  max_iter: 2000
+  n_jobs: -1                     # validation croisée en parallèle sur tous les cœurs
+  output_dir: models
+
+# --- Étape 5 : évaluation et enregistrement ----------------------------------------
+evaluate:
+  min_f1_macro: 0.75             # seuil minimal (section 1 du cahier des charges)
+  target_f1_macro: 0.82          # cible visée
+  latency_samples: 200
+
+# --- Porte de qualité avant promotion en « champion » -----------------------------
+quality:
+  golden_path: data/reference/golden_cases.csv
+  min_golden_accuracy: 0.80
+  min_invariance_rate: 1.0
+
+mlflow:
+  experiment: complaints-classification
+  model_name: complaint-classifier
+  register: true

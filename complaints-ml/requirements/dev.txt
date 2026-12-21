@@ -1,0 +1,11 @@
+# Poste de développement et CI : tout le projet, plus les outils de qualité
+-r train.txt
+-r api.txt
+-r ui.txt
+mlflow==3.19.0
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.8
+bandit==1.9.4
+pip-audit==2.10.1
+locust==2.48.0
