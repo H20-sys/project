@@ -1,0 +1,24 @@
+# Seuls requirements/, src/, api/ et ui/ entrent dans les images.
+.git
+.github
+.venv
+.env
+.env.*
+!.env.example
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+.coverage
+htmlcov
+data
+models
+reports
+mlruns
+mlartifacts
+mlflow.db
+.dvc
+docs
+tests
+backups
+docker/nginx/certs
