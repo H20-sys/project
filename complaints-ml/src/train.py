@@ -138,16 +138,17 @@ def run(params: dict | None = None) -> dict:
     }
     if tracking.tracking_enabled():
         info["mlflow"] = log_to_mlflow(model, params, report, info, train_path)
-    (out_dir / "model_info.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
+    (out_dir / "model_info.json").write_text(json.dumps(info, indent=2), encoding="utf-8", newline="\n")
     ensure_parent(reports_dir(params) / "train.json").write_text(
         json.dumps(
             {k: report[k] for k in ("cv_f1_macro", "f1_macro_val", "accuracy_val", "train_time_s")},
             indent=2,
         ),
         encoding="utf-8",
+        newline="\n",
     )
     ensure_parent(reports_dir(params) / "cv_results.json").write_text(
-        json.dumps(report["cv_results"], indent=2, default=str), encoding="utf-8"
+        json.dumps(report["cv_results"], indent=2, default=str), encoding="utf-8", newline="\n"
     )
     return info
 

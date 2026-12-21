@@ -80,7 +80,7 @@ def run(params: dict | None = None) -> dict[str, int]:
     output = ensure_parent(project_path(cfg["output"]))
     cleaned.to_parquet(output, index=False)
     stats_path = ensure_parent(reports_dir(params) / "clean_stats.json")
-    stats_path.write_text(json.dumps(stats, indent=2), encoding="utf-8")
+    stats_path.write_text(json.dumps(stats, indent=2), encoding="utf-8", newline="\n")
     logger.info("Nettoyage : %s", stats)
     return stats
 
