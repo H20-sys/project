@@ -166,7 +166,7 @@ def run(params: dict | None = None, source: str | None = None, sample_size: int 
     else:
         raise ValueError(f"Source inconnue : {source}")
     output = ensure_parent(project_path(cfg["output"]))
-    df.to_csv(output, index=False)
+    df.to_csv(output, index=False, lineterminator="\n")  # LF : même empreinte DVC sous Windows et Linux
     stats = {"source": source, "rows": len(df), "products": df["product"].value_counts().to_dict()}
     logger.info("%s lignes écrites dans %s", len(df), output)
     return stats

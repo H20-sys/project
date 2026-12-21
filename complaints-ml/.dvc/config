@@ -2,4 +2,4 @@
     remote = local
     autostage = true
 ['remote "local"']
-    url = ../../complaints-ml-dvc-remote
+    url = ../../../complaints-ml-dvc-remote

@@ -1,0 +1,38 @@
+{
+  "test": {
+    "class_counts": {
+      "bank_account": 1574,
+      "credit_card": 2114,
+      "credit_reporting": 3131,
+      "debt_collection": 3492,
+      "loan": 1511,
+      "money_transfer": 590,
+      "mortgage": 1747
+    },
+    "rows": 14159
+  },
+  "train": {
+    "class_counts": {
+      "bank_account": 7346,
+      "credit_card": 9863,
+      "credit_reporting": 14612,
+      "debt_collection": 16292,
+      "loan": 7054,
+      "money_transfer": 2752,
+      "mortgage": 8154
+    },
+    "rows": 66073
+  },
+  "val": {
+    "class_counts": {
+      "bank_account": 1574,
+      "credit_card": 2113,
+      "credit_reporting": 3131,
+      "debt_collection": 3491,
+      "loan": 1512,
+      "money_transfer": 590,
+      "mortgage": 1747
+    },
+    "rows": 14158
+  }
+}
