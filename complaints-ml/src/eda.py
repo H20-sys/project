@@ -68,7 +68,7 @@ def run(params: dict | None = None) -> dict:
     summary = summarize(raw, mapping)
     out_dir = reports_dir(params) / "eda"
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "eda.json").write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
+    (out_dir / "eda.json").write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8", newline="\n")
     plot(summary, raw, mapping, out_dir)
     return summary
 

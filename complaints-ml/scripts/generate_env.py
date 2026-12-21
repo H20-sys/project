@@ -45,7 +45,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{target} existe déjà : --force pour le régénérer.", file=sys.stderr)
         return 1
     content, shown = generate((ROOT / ".env.example").read_text(encoding="utf-8"), args.prod)
-    target.write_text(content, encoding="utf-8")
+    target.write_text(content, encoding="utf-8", newline="\n")
     print(f"{target} créé.")
     for key, value in shown.items():
         print(f"  {key} = {value}")

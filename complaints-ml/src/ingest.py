@@ -54,7 +54,9 @@ def run(params: dict | None = None) -> dict:
     raw = pd.read_csv(project_path(cfg["input"]), dtype={"product": str, "text": str})
     df, stats = ingest(raw, params)
     df.to_parquet(ensure_parent(project_path(cfg["output"])), index=False)
-    ensure_parent(reports_dir(params) / "ingest_stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
+    ensure_parent(reports_dir(params) / "ingest_stats.json").write_text(
+        json.dumps(stats, indent=2), encoding="utf-8", newline="\n"
+    )
     logger.info("Ingestion : %s lignes valides", stats["rows_out"])
     return stats
 

@@ -114,7 +114,7 @@ def main(argv: list[str] | None = None) -> None:
     results = run(sample=args.sample)
     out = reports_dir(load_params()) / "experiments.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(results, indent=2), encoding="utf-8")
+    out.write_text(json.dumps(results, indent=2), encoding="utf-8", newline="\n")
     print(json.dumps(results, indent=2))
 
 

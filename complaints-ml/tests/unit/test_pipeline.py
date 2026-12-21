@@ -39,6 +39,16 @@ def test_pipeline_outputs(pipeline_run):
     assert metrics["latency_p95_ms"] < 300
 
 
+def test_text_outputs_use_lf_line_endings(pipeline_run):
+    # DVC compare des empreintes MD5 : une sortie en CRLF sous Windows et en LF sous Linux
+    # ferait passer le pipeline pour modifié d'une machine à l'autre.
+    _params, root, _ = pipeline_run
+    outputs = [*(root / "reports").glob("*.json"), *(root / "models").glob("*.json"), root / "raw.csv"]
+    assert len(outputs) > 8
+    for path in outputs:
+        assert b"\r\n" not in path.read_bytes(), path.name
+
+
 def test_train_report_has_cv_results(pipeline_run):
     _, root, results = pipeline_run
     cv = json.loads((root / "reports" / "cv_results.json").read_text())
