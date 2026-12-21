@@ -40,7 +40,7 @@ techniciens et exploitable en production :
 |---|---|
 | F1 macro en test (cible 0,82) | **0,830** |
 | Latence d'une prédiction (p95) | 5,0 ms pour le modèle ; p95 de l'API sous charge : **À compléter** (Locust) |
-| Tests automatisés | 157 tests, couverture 98 % |
+| Tests automatisés | 159 tests réussis (+ 4 sur la stack déployée), couverture 98 % |
 | Reproductibilité | `dvc repro` : mêmes métriques sur une autre machine (**À compléter** : preuve) |
 
 ## 1.5 Organisation du document

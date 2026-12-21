@@ -92,7 +92,7 @@ clé avec un coût super-linéaire : mesuré à 20 s pour 20 000 termes, l'enreg
 | Job | Vérifications |
 |---|---|
 | Lint | `ruff check`, `ruff format --check` |
-| Tests | 157 tests, couverture ≥ 80 % exigée (98 % mesurés), pipeline complet sur données synthétiques |
+| Tests | 159 tests, couverture ≥ 80 % exigée (98 % mesurés), pipeline complet sur données synthétiques |
 | Sécurité | Bandit, pip-audit, Gitleaks |
 | Images | Construction des 4 images, Trivy : 0 vulnérabilité critique |
 | Intégration | Stack de production complète, entraînement, promotion, rechargement, smoke test, tests à travers Nginx |
