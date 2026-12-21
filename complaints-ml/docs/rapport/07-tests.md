@@ -8,20 +8,20 @@ s'exécutent en CI ; les tests unitaires et de composants tournent aussi en loca
 
 | Niveau | Dossier | Tests | Ce qui est vérifié |
 |---|---|---|---|
-| Données et unités | `tests/unit` | 55 | Schémas pandera (le pipeline s'arrête sur une règle violée), nettoyage idempotent, découpage stratifié, quotas d'échantillonnage, vérification SHA-256, construction des modèles, sérialisation skops, pipeline complet |
-| Modèle | `tests/model` | 6 | 50 cas de référence, invariance, déterminisme, porte de qualité ; un test sur le vrai modèle si présent |
+| Données et unités | `tests/unit` | 56 | Schémas pandera (le pipeline s'arrête sur une règle violée), nettoyage idempotent, découpage stratifié, quotas d'échantillonnage, vérification SHA-256, construction des modèles, sérialisation skops, pipeline complet |
+| Modèle | `tests/model` | 7 | 50 cas de référence, invariance, déterminisme, porte de qualité ; un test sur le vrai modèle si présent |
 | MLOps | `tests/mlops` | 6 | Cycle de vie MLflow : run, enregistrement, challenger, promotion, refus d'un modèle moins bon, retour arrière |
 | API et sécurité | `tests/api` | 64 | Toutes les routes, contrat OpenAPI, 401 / 403 / 413 / 422 / 429, jetons expirés, falsifiés ou non signés, CORS, format des erreurs, journaux sans données sensibles |
 | Interface | `tests/ui` | 26 | Client de l'API (messages d'erreur), écrans Streamlit (AppTest) : connexion, classification, CSV, déconnexion sur 401 |
 | Intégration | `tests/integration` | 4 | À travers Nginx en HTTPS, sur la stack démarrée (CI) |
 | Charge | `tests/load` | Locust | p95 < 300 ms, 0 erreur 5xx |
-| **Total automatisé** | | **161** | 157 hors stack + 4 sur la stack déployée |
+| **Total automatisé** | | **163** | 159 hors stack + 4 sur la stack déployée |
 
 ## 7.2 Résultats
 
 | Indicateur | Résultat | Exigence |
 |---|---|---|
-| Tests exécutés hors stack | 157 réussis | Tous |
+| Tests exécutés hors stack | 159 réussis | Tous |
 | Couverture de `src` et `api` | **98 %** | ≥ 80 % |
 | Lint (`ruff`) | 0 erreur | 0 |
 | F1 macro (test) | 0,830 | ≥ 0,75 ; cible 0,82 |

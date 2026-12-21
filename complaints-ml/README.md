@@ -11,7 +11,7 @@ Projet EMSI — équipe de 5, livraison le 28 décembre 2026. Voir le [cahier de
 | F1 macro | **0,830** (cible du cahier des charges : 0,82) |
 | Exactitude | 0,840 |
 | Latence d'une prédiction (p50 / p95) | 4,0 ms / 5,0 ms |
-| Tests | 157 réussis, couverture 98 % |
+| Tests | 159 réussis, couverture 98 % |
 
 ## Architecture
 
