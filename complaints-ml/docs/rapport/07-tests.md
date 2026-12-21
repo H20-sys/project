@@ -27,7 +27,7 @@ s'exécutent en CI ; les tests unitaires et de composants tournent aussi en loca
 | F1 macro (test) | 0,830 | ≥ 0,75 ; cible 0,82 |
 | Cas de référence | 50 / 50 | ≥ 80 % |
 | Invariance | 100 % | 100 % |
-| Latence du modèle seul (p50 / p95) | 5,2 / 6,7 ms | |
+| Latence du modèle seul (p50 / p95) | 4,0 / 5,0 ms | |
 | Latence de l'API (requête complète, sans réseau) | 7 à 8 ms | |
 | Test de charge : p95 de l'API | **À compléter (E)** | < 300 ms |
 | Test de charge : erreurs 5xx | **À compléter (E)** | 0 |

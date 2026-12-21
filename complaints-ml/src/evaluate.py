@@ -168,13 +168,14 @@ def run(params: dict | None = None) -> dict:
         "confusion_png": out / "confusion_matrix.png",
         "errors": out / "errors.json",
     }
-    paths["metrics"].write_text(json.dumps(result["metrics"], indent=2), encoding="utf-8")
-    paths["per_class"].write_text(json.dumps(result["per_class"], indent=2), encoding="utf-8")
+    paths["metrics"].write_text(json.dumps(result["metrics"], indent=2), encoding="utf-8", newline="\n")
+    paths["per_class"].write_text(json.dumps(result["per_class"], indent=2), encoding="utf-8", newline="\n")
     paths["confusion_json"].write_text(
         json.dumps({"labels": result["labels"], "matrix": result["confusion_matrix"].tolist()}, indent=2),
         encoding="utf-8",
+        newline="\n",
     )
-    paths["errors"].write_text(json.dumps(result["errors"], indent=2), encoding="utf-8")
+    paths["errors"].write_text(json.dumps(result["errors"], indent=2), encoding="utf-8", newline="\n")
     plot_confusion(result["confusion_matrix"], result["labels"], paths["confusion_png"])
     logger.info("Test : %s", result["metrics"])
 
@@ -183,7 +184,7 @@ def run(params: dict | None = None) -> dict:
     evaluation = {"test_metrics": result["metrics"], "registered": None}
     if tracking.tracking_enabled() and "mlflow" in info:
         evaluation["registered"] = register(params, info["mlflow"], result, paths)
-    (model_dir / "evaluation.json").write_text(json.dumps(evaluation, indent=2), encoding="utf-8")
+    (model_dir / "evaluation.json").write_text(json.dumps(evaluation, indent=2), encoding="utf-8", newline="\n")
     return result["metrics"]
 
 

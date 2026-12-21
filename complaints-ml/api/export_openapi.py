@@ -21,7 +21,7 @@ def main(argv: list[str] | None = None) -> None:
     argv = sys.argv[1:] if argv is None else argv
     path = Path(argv[0]) if argv else DEFAULT_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(render(), encoding="utf-8")
+    path.write_text(render(), encoding="utf-8", newline="\n")
     print(f"Contrat OpenAPI écrit dans {path}")
 
 

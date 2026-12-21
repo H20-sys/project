@@ -17,7 +17,7 @@ déséquilibrées (4 % à 25 %), l'exactitude masquerait une classe rare mal rec
 ## 3.2 Comparaison des modèles
 
 Toutes les configurations sont entraînées sur les mêmes 66 073 réclamations et évaluées sur les mêmes
-14 159 réclamations de validation ; chacune est un run MLflow (`python -m src.experiments`).
+14 158 réclamations de validation ; chacune est un run MLflow (`python -m src.experiments`).
 
 | Rang | Représentation | Modèle | Hyperparamètre | F1 macro (val.) | Exactitude | Entraînement | Latence p95 |
 |---|---|---|---|---|---|---|---|
