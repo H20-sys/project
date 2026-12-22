@@ -94,10 +94,14 @@ jobs:
       - name: pip-audit (vulnérabilités connues des dépendances)
         # Vulnérabilités acceptées, une par une, avec justification et échéance dans
         # complaints-ml/docs/securite.md (« Vulnérabilités de dépendances acceptées »).
-        #   GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940) : Pillow ImageMath, aucune version corrigée publiée ;
-        #   le projet ne traite aucune image (seuls des CSV sont importés).
+        #   Pillow (GHSA-rr9w-vmjp-9cg9) : ImageMath, pas de version corrigée ; le projet ne traite aucune image.
+        #   orjson (PYSEC-2026-4403 à 4406) : pas de version corrigée ; dépendance interne de DVC, utilisée
+        #   seulement dans le job train, sur les fichiers du projet (aucune donnée venant du réseau).
         env:
-          PIP_AUDIT_IGNORE: GHSA-rr9w-vmjp-9cg9 CVE-2026-137940   # même alerte, deux identifiants
+          PIP_AUDIT_IGNORE: >-
+            GHSA-rr9w-vmjp-9cg9 CVE-2026-137940
+            PYSEC-2026-4403 PYSEC-2026-4404 PYSEC-2026-4405 PYSEC-2026-4406
+            GHSA-8w9h-qcf8-jg86 GHSA-gxwc-9pfr-x84p GHSA-xx49-6mph-j9xm GHSA-x24x-6cph-g679
         run: |
           ignore=""; for id in $PIP_AUDIT_IGNORE; do ignore="$ignore --ignore-vuln $id"; done
           for f in requirements/api.txt requirements/ui.txt requirements/train.txt requirements/mlflow.txt; do
