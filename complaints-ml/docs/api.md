@@ -39,7 +39,7 @@ TOKEN=$(curl -sk -X POST "$API/v1/auth/token" \
 Réponse :
 
 ```json
-{"access_token": "eyJhbGciOiJIUzI1NiIs...", "token_type": "bearer", "expires_in": 1800, "role": "user"}
+{"access_token": "<jeton JWT>", "token_type": "bearer", "expires_in": 1800, "role": "user"}
 ```
 
 Le jeton est valable **30 minutes**. Au-delà, l'API répond 401 : il faut se reconnecter.
