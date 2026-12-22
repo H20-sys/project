@@ -26,11 +26,20 @@ Responsable : C (backend et sécurité), avec E pour l'infrastructure.
 | Outil | Cible | Règle de blocage |
 |---|---|---|
 | Bandit | Code Python (`src`, `api`, `ui`) | Sévérité moyenne ou plus |
-| pip-audit | Dépendances épinglées (`requirements/*.txt`) | Toute vulnérabilité connue |
+| pip-audit | Dépendances épinglées (`requirements/*.txt`) | Toute vulnérabilité connue, sauf celles acceptées ci-dessous |
 | Gitleaks | Historique Git complet | Tout secret détecté |
 | Trivy | Images Docker (api, ui, train, mlflow) | **0 vulnérabilité critique** ; les hautes sont publiées en rapport, à corriger ou justifier ci-dessous |
 
-### Vulnérabilités hautes acceptées
+### Vulnérabilités de dépendances acceptées (pip-audit)
+
+Chaque exception est listée dans la variable `PIP_AUDIT_IGNORE` du workflow
+`.github/workflows/complaints-ml-ci.yml` et retirée dès qu'une version corrigée existe.
+
+| Identifiant | Paquet | Justification | Échéance |
+|---|---|---|---|
+| GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940) | Pillow 13.0.0 (dépendance de Streamlit, MLflow et matplotlib) | Plantage possible d'`ImageMath` sur une image TIFF piégée. Aucune version corrigée publiée (alerte du 22/12/2026). Le projet ne traite aucune image : l'interface n'importe que des CSV (`type=["csv"]`) et aucun code n'appelle `ImageMath`. Risque : nul en l'état. | Revoir chaque semaine ; mettre à jour Pillow et retirer l'exception dès la version corrigée |
+
+### Vulnérabilités hautes acceptées (Trivy)
 
 | Identifiant | Image | Justification | Échéance |
 |---|---|---|---|
