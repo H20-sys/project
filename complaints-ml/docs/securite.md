@@ -38,6 +38,7 @@ Chaque exception est listée dans la variable `PIP_AUDIT_IGNORE` du workflow
 | Identifiant | Paquet | Justification | Échéance |
 |---|---|---|---|
 | GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940) | Pillow 13.0.0 (dépendance de Streamlit, MLflow et matplotlib) | Plantage possible d'`ImageMath` sur une image TIFF piégée. Aucune version corrigée publiée (alerte du 22/12/2026). Le projet ne traite aucune image : l'interface n'importe que des CSV (`type=["csv"]`) et aucun code n'appelle `ImageMath`. Risque : nul en l'état. | Revoir chaque semaine ; mettre à jour Pillow et retirer l'exception dès la version corrigée |
+| PYSEC-2026-4403, 4404, 4405, 4406 (GHSA-8w9h-qcf8-jg86, GHSA-gxwc-9pfr-x84p, GHSA-xx49-6mph-j9xm, GHSA-x24x-6cph-g679) | orjson 3.13.0 (dépendance obligatoire de DVC : `dvc-data`, `sqltrie`) | Débordements de tampon à la sérialisation, collision de clés et lecture après libération à la lecture JSON. Aucune version corrigée (alertes des 8 et 10/12/2026, toutes les versions récentes touchées). orjson n'est présent que dans l'image `train` (pas dans l'API ni l'interface), où DVC lit ses propres métadonnées et les fichiers du projet : aucune donnée contrôlée par un tiers. Risque : faible. | Revoir chaque semaine ; mettre à jour DVC et orjson et retirer l'exception dès la version corrigée |
 
 ### Vulnérabilités hautes acceptées (Trivy)
 
