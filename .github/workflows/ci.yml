@@ -46,7 +46,7 @@ jobs:
       packages: write                  # le droit de publier sur ghcr.io
     steps:
       - uses: actions/checkout@v5
-      - run: docker build -t maintai:ci TP/TP10
+      - run: docker build -t maintai:ci .
       - name: Publier l'image (tags v* seulement)
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
