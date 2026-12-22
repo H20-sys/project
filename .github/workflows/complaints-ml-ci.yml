@@ -108,9 +108,11 @@ jobs:
             echo "== $f"; pip-audit -r "$f" --strict --desc $ignore
           done
       - name: gitleaks (secrets dans l'historique du dossier complaints-ml/)
+        # Faux positifs vérifiés : complaints-ml/.gitleaksignore (empreintes, une par détection).
         run: >
           docker run --rm -v "$GITHUB_WORKSPACE:/repo" zricethezav/gitleaks:v8.30.1
           git /repo --redact --verbose --log-opts="-- complaints-ml"
+          --gitleaks-ignore-path /repo/complaints-ml/.gitleaksignore
 
   images:
     name: Image ${{ matrix.image }} (build + Trivy)
