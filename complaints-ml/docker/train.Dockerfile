@@ -20,7 +20,9 @@ ENV PATH=/opt/venv/bin:$PATH \
     PYTHONPATH=/app \
     HOME=/tmp \
     MLFLOW_DISABLE_AGENT_HINT=1
+# Correctifs de sécurité Debian (Trivy bloque les critiques corrigeables), puis git pour DVC.
 RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends git \
     && rm -rf /var/lib/apt/lists/* \
     && git config --system --add safe.directory '*'
