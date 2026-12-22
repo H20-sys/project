@@ -92,9 +92,16 @@ jobs:
       - name: bandit (analyse statique)
         run: bandit -r src api ui -ll
       - name: pip-audit (vulnérabilités connues des dépendances)
+        # Vulnérabilités acceptées, une par une, avec justification et échéance dans
+        # complaints-ml/docs/securite.md (« Vulnérabilités de dépendances acceptées »).
+        #   GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940) : Pillow ImageMath, aucune version corrigée publiée ;
+        #   le projet ne traite aucune image (seuls des CSV sont importés).
+        env:
+          PIP_AUDIT_IGNORE: GHSA-rr9w-vmjp-9cg9 CVE-2026-137940   # même alerte, deux identifiants
         run: |
+          ignore=""; for id in $PIP_AUDIT_IGNORE; do ignore="$ignore --ignore-vuln $id"; done
           for f in requirements/api.txt requirements/ui.txt requirements/train.txt requirements/mlflow.txt; do
-            echo "== $f"; pip-audit -r "$f" --strict --desc
+            echo "== $f"; pip-audit -r "$f" --strict --desc $ignore
           done
       - name: gitleaks (secrets dans l'historique du dossier complaints-ml/)
         run: >
