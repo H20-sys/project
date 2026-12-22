@@ -1,0 +1,8 @@
+# Faux positifs de gitleaks, vérifiés un par un (empreinte = commit:fichier:règle:ligne).
+# Toute nouvelle détection reste bloquante en CI : ne rien ajouter ici sans relecture.
+#
+# Exemple de réponse de connexion dans la documentation : début tronqué d'un en-tête JWT
+# (« eyJhbGciOiJIUzI1NiIs... » = {"alg":"HS256" en base64), aucun secret.
+e459fbf7247ee5e2989eccb3875e6e35cda24f18:complaints-ml/docs/api.md:generic-api-key:42
+# Clé JWT réservée aux tests (tests/conftest.py), jamais utilisée hors de pytest.
+7e5386427d99181720ef096315ee6d7f018ac812:complaints-ml/tests/conftest.py:generic-api-key:27
