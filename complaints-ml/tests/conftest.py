@@ -24,7 +24,7 @@ from src.config import load_params
 
 ADMIN = ("admin", "admin-password-123")
 USER = ("agent", "agent-password-123")
-JWT_SECRET = "test-secret-key-that-is-long-enough-0123456789"
+JWT_SECRET = "test-secret-key-that-is-long-enough-0123456789"  # gitleaks:allow (clé de test)
 
 
 def make_params(base: dict, root: Path) -> dict:

@@ -27,7 +27,7 @@ Responsable : C (backend et sécurité), avec E pour l'infrastructure.
 |---|---|---|
 | Bandit | Code Python (`src`, `api`, `ui`) | Sévérité moyenne ou plus |
 | pip-audit | Dépendances épinglées (`requirements/*.txt`) | Toute vulnérabilité connue, sauf celles acceptées ci-dessous |
-| Gitleaks | Historique Git complet | Tout secret détecté |
+| Gitleaks | Historique Git du dossier `complaints-ml/` | Tout secret détecté, sauf les faux positifs vérifiés listés dans `.gitleaksignore` (empreinte par détection) |
 | Trivy | Images Docker (api, ui, train, mlflow) | **0 vulnérabilité critique** ; les hautes sont publiées en rapport, à corriger ou justifier ci-dessous |
 
 ### Vulnérabilités de dépendances acceptées (pip-audit)
