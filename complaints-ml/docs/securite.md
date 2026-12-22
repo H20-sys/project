@@ -28,7 +28,7 @@ Responsable : C (backend et sécurité), avec E pour l'infrastructure.
 | Bandit | Code Python (`src`, `api`, `ui`) | Sévérité moyenne ou plus |
 | pip-audit | Dépendances épinglées (`requirements/*.txt`) | Toute vulnérabilité connue, sauf celles acceptées ci-dessous |
 | Gitleaks | Historique Git du dossier `complaints-ml/` | Tout secret détecté, sauf les faux positifs vérifiés listés dans `.gitleaksignore` (empreinte par détection) |
-| Trivy | Images Docker (api, ui, train, mlflow) | **0 vulnérabilité critique** ; les hautes sont publiées en rapport, à corriger ou justifier ci-dessous |
+| Trivy | Images Docker (api, ui, train, mlflow) | **0 vulnérabilité critique** corrigeable ; les hautes sont publiées en rapport, à corriger ou justifier ci-dessous. Les paquets Debian sont mis à jour à chaque construction (`apt-get upgrade`). Exceptions dans `.trivyignore` |
 
 ### Vulnérabilités de dépendances acceptées (pip-audit)
 
