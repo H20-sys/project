@@ -22,6 +22,11 @@ ENV PATH=/opt/venv/bin:$PATH \
     HOME=/tmp \
     MLFLOW_DISABLE_AGENT_HINT=1 \
     FEEDBACK_PATH=/app/data/feedback/feedback.jsonl
+# Correctifs de sécurité Debian publiés après l'image de base (OpenSSL, Perl...) :
+# Trivy bloque toute vulnérabilité critique corrigeable.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 RUN python -m pip uninstall -y pip setuptools wheel || true \
     && groupadd --system --gid 10001 app \
     && useradd --system --uid 10001 --gid app --home-dir /app --shell /usr/sbin/nologin app

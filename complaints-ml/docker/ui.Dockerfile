@@ -20,6 +20,11 @@ ENV PATH=/opt/venv/bin:$PATH \
     API_URL=http://api:8000 \
     STREAMLIT_BROWSER_GATHER_USAGE_STATS=false \
     STREAMLIT_SERVER_HEADLESS=true
+# Correctifs de sécurité Debian publiés après l'image de base (OpenSSL, Perl...) :
+# Trivy bloque toute vulnérabilité critique corrigeable.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 RUN python -m pip uninstall -y pip setuptools wheel || true \
     && groupadd --system --gid 10001 app \
     && useradd --system --uid 10001 --gid app --home-dir /app --shell /usr/sbin/nologin app

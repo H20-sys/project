@@ -1,0 +1,8 @@
+# Exceptions Trivy (images Docker), vérifiées une par une. Toute autre détection reste bloquante.
+#
+# Règle de secret « gcp-service-account » : fausse alerte dans MLflow
+# (mlflow/utils/validation.py vérifie qu'une configuration Vertex AI contient
+# "type": "service_account" ; ce texte se retrouve dans le .pyc compilé).
+# Aucun identifiant n'est intégré aux images : les secrets viennent du fichier .env au
+# démarrage, et gitleaks bloque tout secret dans l'historique du dépôt.
+gcp-service-account
