@@ -1,0 +1,6 @@
+# Fins de ligne : LF partout, y compris sous Windows. DVC calcule l'empreinte MD5 des fichiers de code ;
+# une conversion en CRLF au checkout les ferait passer pour modifiés et relancerait tout le pipeline.
+# Les scripts shell, Dockerfiles et la configuration Nginx doivent aussi rester en LF pour Linux.
+* text=auto eol=lf
+*.png binary
+*.parquet binary

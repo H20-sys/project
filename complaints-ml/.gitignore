@@ -1,0 +1,54 @@
+# --- Secrets : jamais dans le dépôt (scan gitleaks en CI) ---
+.env
+.env.*
+!.env.example
+docker/nginx/certs/*
+!docker/nginx/certs/.gitkeep
+
+# --- Données : versionnées par DVC, pas par Git ---
+# Motifs « dossier/* » plutôt que « dossier/ » : les .gitignore écrits par DVC restent versionnables.
+/data/external/
+/data/raw/*
+!/data/raw/*.dvc
+!/data/raw/.gitignore
+!/data/raw/.gitkeep
+/data/interim/*
+!/data/interim/.gitignore
+/data/processed/*
+!/data/processed/.gitignore
+/data/feedback/
+
+# --- Modèles et expériences : MLflow et DVC ---
+# model.joblib est dans le cache DVC ; les métadonnées (cache: false) sont versionnées par Git.
+/models/*
+!/models/.gitignore
+!/models/model_info.json
+!/models/evaluation.json
+mlflow.db
+mlruns/
+mlartifacts/
+params.ci.yaml
+
+# --- Rapports générés (les métriques suivies par DVC restent versionnées) ---
+/reports/eda/
+/reports/load/
+/reports/junit.xml
+backups/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# --- Éditeurs et systèmes ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
