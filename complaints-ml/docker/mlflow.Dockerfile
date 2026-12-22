@@ -21,6 +21,11 @@ ENV PATH=/opt/venv/bin:$PATH \
     MLFLOW_WORKERS=2 \
     MLFLOW_SERVER_ENABLE_JOB_EXECUTION=false \
     MLFLOW_ALLOWED_HOSTS="mlflow,mlflow:5000,localhost,localhost:5000,127.0.0.1,127.0.0.1:5000"
+# Correctifs de sécurité Debian publiés après l'image de base (OpenSSL, Perl...) :
+# Trivy bloque toute vulnérabilité critique corrigeable.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 RUN python -m pip uninstall -y pip setuptools wheel || true \
     && groupadd --system --gid 10001 app \
     && useradd --system --uid 10001 --gid app --home-dir /tmp --shell /usr/sbin/nologin app \
