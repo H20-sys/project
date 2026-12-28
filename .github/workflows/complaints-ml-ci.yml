@@ -186,9 +186,12 @@ jobs:
       - name: Smoke test (sondes, connexion, prédiction, 401 / 403 / 422)
         run: bash scripts/smoke_test.sh https://localhost
       - name: Tests d'intégration à travers nginx
+        # --confcutdir : pytest ne charge pas tests/conftest.py, qui importe le projet (pandas,
+        # FastAPI...) absent de ce job : il n'installe que pytest, httpx et pyyaml (sinon code 4).
         run: |
           set -a; . ./.env; set +a
-          SMOKE_BASE_URL=https://localhost pytest tests/integration -p no:cacheprovider -o addopts=""
+          SMOKE_BASE_URL=https://localhost pytest tests/integration --confcutdir=tests/integration \
+            -p no:cacheprovider -o addopts=""
       - name: Journaux en cas d'échec
         if: failure()
         run: docker compose -f docker-compose.prod.yml logs --no-color --tail 200
