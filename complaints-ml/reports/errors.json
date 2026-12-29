@@ -1,0 +1,92 @@
+[
+  {
+    "true": "credit_reporting",
+    "pred": "debt_collection",
+    "count": 270,
+    "examples": [
+      "I have been disputing and requesting validation of a debt I do not owe for nearly 4 months now and EXPERIAN has not only been evasive, they have never once provided the requested and official documentation required by law, in reference to the following accounts. IN ADDITION THE OTHER XXXX BUREAUS XX",
+      "I was going through the hiring process at a recruitment firm and they were doing the background check through HireRight. HireRight reported that my Social Security Number ( SSN ) was issued between XXXX and that they issued a warning about it. I went to the Social Security Administration twice to co"
+    ]
+  },
+  {
+    "true": "debt_collection",
+    "pred": "credit_reporting",
+    "count": 265,
+    "examples": [
+      "I sent a letter and have yet to receive a response. Unfortunately, I was the victim of identity theft. I have done everything required of me by law to dispute the fraudulent items on my credit report. I sent a letter to \" XXXX XXXX '' on XXXX via XXXX certified mail. The company refuses to honor my ",
+      "XXXX XXXX BANK AND CONTINENTAL FINANCE IS TRYING TO COLLECT MORE THAN AGREED AND IS UNDER XXXX, ALSO IS REPORTING LATE PAYMENTS ON CLOSED, AND CHARGING FEES AFTER THE FACT."
+    ]
+  },
+  {
+    "true": "credit_card",
+    "pred": "bank_account",
+    "count": 121,
+    "examples": [
+      "Paypal closed my accounts and they 're refusing to send me a check with my leftover money in both of my accounts. I have about $ 1000+ in there and they 're depriving me of getting my money back after they took action and closed my accounts on their own accord.",
+      "Everything was fine until they had an update. Update still going when they said it was only suppose to last 5 hours. U ca n't get into your account, ca n't get anyone on the phone or it hangs up on you, if you had a balance before the update the balance now shows XXXX, direct deposits are not going "
+    ]
+  },
+  {
+    "true": "money_transfer",
+    "pred": "bank_account",
+    "count": 118,
+    "examples": [
+      "Charles Schwab ( brokerage ) illegally took {$190000.00} from my bank account at the Charles Schwab Bank in XXXX, XXXX today ; I deposited a Trust check from XXXX XXXX XXXX, XXXX, XXXX for this amount on Saturday, XXXX XXXX, 2016 into the only ATM and only real Bank Schwab has. We believe they are o",
+      "This situation started on   XX/XX/XXXX  after rec eived a fictitious/scam email about participating in a   XXXX   XXXX   program. The email appeared to come from a former colleague, but the email was hacked. Fast forward - on   XX/XX/XXXX  , I deposited a check into my  XXXX  account for {$2800.00}."
+    ]
+  },
+  {
+    "true": "loan",
+    "pred": "debt_collection",
+    "count": 113,
+    "examples": [
+      "I 'm receiving calls from a company who will not give me their name threatening to have my license suspended over a payday loan that I have no recollection of. They are also threatening to have warrants issued against me. Not only will they not tell me their company name, but they will not provide a",
+      "I had a loan with Cash Net three years ago. My motherinlaw paid the loan in full to Cash net. For three weeks after, Cash Net continued to debit my account for the amount of the payments. Cash Net was contacted, sent copies of the cancelled check, but still refused to quit taking money from my accou"
+    ]
+  },
+  {
+    "true": "bank_account",
+    "pred": "credit_card",
+    "count": 109,
+    "examples": [
+      "XXXX XXXX, 2015Federal Trade CommissionXXXX XXXX XXXX, XXXX, XXXX XXXXDear Sir, My name is XXXX XXXX XXXX This correspondence is in regard to unfair, unethical and potentially criminal activity on the part of XXXX, a U.S. online travel agency and its vendor, XXXX XXXX. \nOn Monday, XXXX XXXX, 2015 I ",
+      "XX/XX/2014, I booked flights with XXXX XXXX for XXXX people to XXXX XXXX and also bought show tickets. It was all under a XXXX vacation promotion with Chase Bank. I decided to purchase the Travel Protection Coverage in case of an emergency. Turns out I had to cancel the trip so I called Chase Bank a"
+    ]
+  },
+  {
+    "true": "credit_reporting",
+    "pred": "credit_card",
+    "count": 107,
+    "examples": [
+      "Checked my credit report and it is showing a delinquency on a credit card that I do not have. Says I have a past due balance with XXXX and I do not have a XXXX card.",
+      "A few months ago I signed up with Transunion for what was represented as service for credit monitoring and credit score tracking. It was promoted as costing {$1.00}. Subsequently I learned that there was a monthly charge of {$17.00}. I became aware of the charge in the last two months but it has bee"
+    ]
+  },
+  {
+    "true": "credit_reporting",
+    "pred": "loan",
+    "count": 104,
+    "examples": [
+      "Was a cosigner and instead of checking main applicant, salesman took it upon himself to totally check my credit without notifying me until the day to sign I find out the loan was all me instead of the actual individual that I cosign for. That is why I have so many hard inquiries. \nThanks",
+      "When I went to purchase a car at a dealership I gave specific instructions I would be financing the vehicle through XXXX XXXX XXXX. Without my permission the dealership shopped the loan at XXXX additional lenders on XXXX XXXX, so a total of XXXX hard inquiries were added to my Transunion Credit repo"
+    ]
+  },
+  {
+    "true": "credit_card",
+    "pred": "credit_reporting",
+    "count": 104,
+    "examples": [
+      "I WAS TRYING TO BUY A NEW CAR AND THE CAR DEALER TOLD ME MY CREDIT SCORE was too low to get the best deal. It ended up costing me at least {$3800.00} more dollars! I HAVE ALWAYS HAD A HIGH CREDIT SCORE. XXXX AND XXXX HAVE RUNIED MY SCORE. THEY ARE OWNED BY THE SAME CO. THEY DO NOT ACT LIKE OTHER COM",
+      "I was applying for a auto loan and I was denied because of my bad credit history. I obtained my credit report from XXXX, XXXX, and XXXX and I figured out that there are several accounts that do not belong to me. I am a victim of identity theft and somebody stole my personal identification informatio"
+    ]
+  },
+  {
+    "true": "credit_card",
+    "pred": "debt_collection",
+    "count": 101,
+    "examples": [
+      "One Main Financial keeps attempting illegal phone calls to me after I have requested for them to stop. I sent them a letter, here it is attached and they are flagrantly disreguarding federal laws in their attempts and they need to be fined in accordance with the do not call policy. Consumers need he",
+      "I received bills XX/XX/XXXX from Pay Pal Credit, I called and told them I do not have a credit with your company and they said they would send me paperwork to refute this billing/acct.so as not to have a collection on my credit record I paid the {$870.00} with assurance from Pay Pal that it would be"
+    ]
+  }
+]

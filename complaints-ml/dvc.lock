@@ -1,0 +1,264 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python -m src.ingest
+    deps:
+    - path: data/raw/complaints.csv
+      hash: md5
+      md5: d98a93d3e64f0455d51ffce90a2a05ea
+      size: 119026053
+    - path: src/ingest.py
+      hash: md5
+      md5: b3fa3b17611de59c93f08ca6bdfbe824
+      size: 2662
+    - path: src/labels.py
+      hash: md5
+      md5: 15ac7629cd3b593c7d68e5f8d62dc504
+      size: 828
+    - path: src/schema.py
+      hash: md5
+      md5: bdfbed358da7dbfd7510fb183448a07f
+      size: 1691
+    params:
+      params.yaml:
+        classes:
+          groups:
+            credit_reporting:
+            - Credit reporting, credit repair services, or other personal 
+              consumer reports
+            - Credit reporting or other personal consumer reports
+            - Credit reporting
+            - Credit repair services
+            debt_collection:
+            - Debt collection
+            credit_card:
+            - Credit card or prepaid card
+            - Credit card
+            - Prepaid card
+            bank_account:
+            - Checking or savings account
+            - Bank account or service
+            mortgage:
+            - Mortgage
+            loan:
+            - Student loan
+            - Vehicle loan or lease
+            - Payday loan, title loan, or personal loan
+            - Payday loan, title loan, personal loan, or advance loan
+            - Consumer Loan
+            - Payday loan
+            money_transfer:
+            - Money transfer, virtual currency, or money service
+            - Money transfers
+            - Virtual currency
+          excluded:
+          - Debt or credit management
+          - Other financial service
+        ingest:
+          input: data/raw/complaints.csv
+          output: data/interim/ingested.parquet
+          min_text_length: 10
+          max_text_length: 20000
+    outs:
+    - path: data/interim/ingested.parquet
+      hash: md5
+      md5: 96ac7d8ecd85daee29ac505c3a3f383e
+      size: 59479728
+    - path: reports/ingest_stats.json
+      hash: md5
+      md5: 9efc89c0129071b628ab220b8965518c
+      size: 366
+  clean:
+    cmd: python -m src.cleaning
+    deps:
+    - path: data/interim/ingested.parquet
+      hash: md5
+      md5: 96ac7d8ecd85daee29ac505c3a3f383e
+      size: 59479728
+    - path: src/cleaning.py
+      hash: md5
+      md5: 27c552a7325a00d48248622c23da1a12
+      size: 3283
+    params:
+      params.yaml:
+        clean:
+          input: data/interim/ingested.parquet
+          output: data/processed/clean.parquet
+          min_clean_length: 10
+          drop_duplicates: true
+    outs:
+    - path: data/processed/clean.parquet
+      hash: md5
+      md5: 81ed43edbfa39fcf89603ca9e896fb22
+      size: 109167636
+    - path: reports/clean_stats.json
+      hash: md5
+      md5: c9181c84c4b1b82608fd8a30b741fd08
+      size: 101
+  split:
+    cmd: python -m src.split
+    deps:
+    - path: data/processed/clean.parquet
+      hash: md5
+      md5: 81ed43edbfa39fcf89603ca9e896fb22
+      size: 109167636
+    - path: src/schema.py
+      hash: md5
+      md5: bdfbed358da7dbfd7510fb183448a07f
+      size: 1691
+    - path: src/split.py
+      hash: md5
+      md5: 735efdce98e24813f98e4b6b7e8b2c72
+      size: 2122
+    params:
+      params.yaml:
+        seed: 42
+        split:
+          input: data/processed/clean.parquet
+          output_dir: data/processed
+          train: 0.7
+          val: 0.15
+          test: 0.15
+    outs:
+    - path: data/processed/test.parquet
+      hash: md5
+      md5: 175f40e8294d825c14ea943e6484ac20
+      size: 16472050
+    - path: data/processed/train.parquet
+      hash: md5
+      md5: 9152fe8a85b453088579c70325783583
+      size: 76667921
+    - path: data/processed/val.parquet
+      hash: md5
+      md5: 00989f1d70b34a02778600eb841d46ad
+      size: 16393394
+    - path: reports/split_stats.json
+      hash: md5
+      md5: fc7cc3d0a71bdc061a7be45d1ae10647
+      size: 767
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/processed/train.parquet
+      hash: md5
+      md5: 9152fe8a85b453088579c70325783583
+      size: 76667921
+    - path: data/processed/val.parquet
+      hash: md5
+      md5: 00989f1d70b34a02778600eb841d46ad
+      size: 16393394
+    - path: src/cleaning.py
+      hash: md5
+      md5: 27c552a7325a00d48248622c23da1a12
+      size: 3283
+    - path: src/features.py
+      hash: md5
+      md5: 113617512f2534f9e14c5ff1630ea879
+      size: 4381
+    - path: src/tracking.py
+      hash: md5
+      md5: 18a11f42a6d7a0d759a56da03df10deb
+      size: 2530
+    - path: src/train.py
+      hash: md5
+      md5: 95ec92126b44336c499db2f3b71fc4c9
+      size: 6371
+    params:
+      params.yaml:
+        mlflow:
+          experiment: complaints-classification
+          model_name: complaint-classifier
+          register: true
+        seed: 42
+        train:
+          model: linearsvc
+          cv_folds: 3
+          grid:
+            clf__C:
+            - 0.1
+            - 0.3
+            - 1.0
+          tfidf:
+            max_features: 200000
+            ngram_range:
+            - 1
+            - 2
+            min_df: 3
+            max_df: 0.9
+            sublinear_tf: true
+          class_weight: balanced
+          calibration_cv: 3
+          max_iter: 2000
+          n_jobs: -1
+          output_dir: models
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: 3e0bf49a86178fb0dbbb1080d6035a8e
+      size: 36868800
+    - path: models/model_info.json
+      hash: md5
+      md5: 5255a52e60f422e097bba0720a9e7b4c
+      size: 645
+    - path: reports/cv_results.json
+      hash: md5
+      md5: cdb809747a41d0b8e43f722614bedbc1
+      size: 435
+    - path: reports/train.json
+      hash: md5
+      md5: 26af14799e92bfef29b873646d31097e
+      size: 139
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: data/processed/test.parquet
+      hash: md5
+      md5: 175f40e8294d825c14ea943e6484ac20
+      size: 16472050
+    - path: models/model.joblib
+      hash: md5
+      md5: 3e0bf49a86178fb0dbbb1080d6035a8e
+      size: 36868800
+    - path: models/model_info.json
+      hash: md5
+      md5: 5255a52e60f422e097bba0720a9e7b4c
+      size: 645
+    - path: src/evaluate.py
+      hash: md5
+      md5: d3db239a95efbe64cd951b217ac9437e
+      size: 8083
+    params:
+      params.yaml:
+        evaluate:
+          min_f1_macro: 0.75
+          target_f1_macro: 0.82
+          latency_samples: 200
+        mlflow:
+          experiment: complaints-classification
+          model_name: complaint-classifier
+          register: true
+    outs:
+    - path: models/evaluation.json
+      hash: md5
+      md5: 92f6590befc5154711e1bbd651a7438a
+      size: 363
+    - path: reports/confusion_matrix.json
+      hash: md5
+      md5: 6658a347adf8383425fa55ccc6359d04
+      size: 763
+    - path: reports/confusion_matrix.png
+      hash: md5
+      md5: 266e776c57cd2653caacbb0dd9f95464
+      size: 79042
+    - path: reports/errors.json
+      hash: md5
+      md5: 888840ad0aee7c7f1832864d7644c662
+      size: 6964
+    - path: reports/metrics.json
+      hash: md5
+      md5: 4715efbaec730562740b28ec93401e4a
+      size: 243
+    - path: reports/per_class.json
+      hash: md5
+      md5: 7e679399de21ab5d43404d571f0238b9
+      size: 1072

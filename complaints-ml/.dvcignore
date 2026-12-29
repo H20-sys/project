@@ -1,0 +1,6 @@
+# Fichiers que DVC ignore lorsqu'il calcule les empreintes
+.venv/
+data/external/
+mlruns/
+mlartifacts/
+__pycache__/

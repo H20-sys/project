@@ -1,0 +1,127 @@
+
+name: Test de deploiement MaintAI
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: read
+      actions: read
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Telecharger les artefacts de la CI
+        uses: actions/download-artifact@v8
+        with:
+          name: maintai-modele
+          path: TP/TP7/deploy
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: H20-sys/project
+          run-id: 46751588360
+
+      - name: Connexion a GHCR
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Preparer le deploiement
+        working-directory: TP/TP7/deploy
+        run: |
+          cp .env.example .env
+          sed -i 's|ghcr.io/compte/maintai:v0.5.0|ghcr.io/h20-sys/maintai:v0.5.0|' .env
+          mkdir -p logs
+          chmod 777 logs
+          ls -R
+          test -f models/model.joblib
+          test -f data/sensors.csv
+
+      - name: Telecharger et demarrer les conteneurs
+        working-directory: TP/TP7/deploy
+        run: |
+          docker compose pull
+          docker compose up -d
+          docker compose ps
+
+      - name: Tester API et Streamlit
+        run: |
+          echo "Attente du demarrage de l'API..."
+          curl --retry 20 --retry-delay 3 --retry-all-errors --max-time 10 -fsS http://localhost:8000/health
+          echo ""
+
+          curl -fsS http://localhost:8000/health | python -c "import sys,json; assert json.load(sys.stdin)['model_loaded']"
+
+          echo "Statistiques API :"
+          curl -fsS http://localhost:8000/stats
+          echo ""
+
+          echo "Version deployee :"
+          curl -fsS http://localhost:8000/openapi.json | python -c "import sys,json; print(json.load(sys.stdin)['info'])"
+
+          echo "Attente de Streamlit..."
+          curl --retry 20 --retry-delay 3 --retry-all-errors --max-time 10 -fsS http://localhost:8501/_stcore/health
+
+      - name: Simuler des relevés chauds depuis un client
+        working-directory: TP/TP7/deploy
+        run: |
+          docker run --rm --network host \
+            ghcr.io/h20-sys/maintai:v0.5.0 \
+            python -m maintai.simulate \
+            --url http://localhost:8000 \
+            --key changez-moi --hotter 15 --seed 2
+
+      - name: Verifier la detection de derive
+        working-directory: TP/TP7/deploy
+        run: |
+          code=0
+          docker compose exec -T api python -m maintai.drift || code=$?
+          echo "Code de sortie : $code"
+          test "$code" -eq 1
+
+      - name: Mise a jour vers v0.5.1
+        working-directory: TP/TP7/deploy
+        run: |
+          start=$(date +%s)
+          sed -i 's|^MAINTAI_IMAGE=.*|MAINTAI_IMAGE=ghcr.io/h20-sys/maintai:v0.5.1|' .env
+
+          docker compose pull
+          docker compose up -d
+
+          curl --retry 20 --retry-delay 3 --retry-all-errors --max-time 10 -fsS http://localhost:8000/health
+          echo ""
+
+          curl -fsS http://localhost:8000/openapi.json | python -c "import sys,json; v=json.load(sys.stdin)['info']['version']; print('Version API :',v); assert v=='0.5.1'"
+
+          echo "Duree de mise a jour : $(($(date +%s)-start)) secondes"
+          docker compose ps
+
+      - name: Rollback vers v0.5.0
+        working-directory: TP/TP7/deploy
+        run: |
+          start=$(date +%s)
+          sed -i 's|^MAINTAI_IMAGE=.*|MAINTAI_IMAGE=ghcr.io/h20-sys/maintai:v0.5.0|' .env
+
+          docker compose up -d
+
+          curl --retry 20 --retry-delay 3 --retry-all-errors --max-time 10 -fsS http://localhost:8000/health
+          echo ""
+
+          curl -fsS http://localhost:8000/openapi.json | python -c "import sys,json; v=json.load(sys.stdin)['info']['version']; print('Version API :',v); assert v=='0.5.0'"
+
+          echo "Duree du rollback : $(($(date +%s)-start)) secondes"
+          docker compose ps
+
+
+      - name: Afficher les logs
+        if: always()
+        working-directory: TP/TP7/deploy
+        run: docker compose logs api
+
+      - name: Arreter les conteneurs
+        if: always()
+        working-directory: TP/TP7/deploy
+        run: docker compose down

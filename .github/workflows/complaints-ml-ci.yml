@@ -1,0 +1,182 @@
+# complaints-ml — intégration continue : lint, tests (couverture >= 80 %), scans de sécurité,
+# construction et scan des images, puis test d'intégration de la stack complète.
+# Le projet vit dans le dossier complaints-ml/ du dépôt des TP : ce workflow ne se déclenche que si ce
+# dossier (ou ce fichier) change, et ses commandes s'exécutent dans complaints-ml/.
+# Aucune pull request vers develop n'est fusionnée sans ce workflow vert (voir complaints-ml/CONTRIBUTING.md).
+name: complaints-ml — CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "complaints-ml/**"
+      - ".github/workflows/complaints-ml-*.yml"
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - "complaints-ml/**"
+      - ".github/workflows/complaints-ml-*.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: complaints-ml-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: complaints-ml
+
+env:
+  PYTHON_VERSION: "3.11"
+  MLFLOW_DISABLE_AGENT_HINT: "1"
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: pip install ruff==0.17.8
+      - run: ruff check src api ui tests scripts
+      - run: ruff format --check src api ui tests scripts
+
+  test:
+    name: Tests et couverture
+    runs-on: ubuntu-24.04
+    needs: lint
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: complaints-ml/requirements/*.txt
+      - run: pip install -r requirements/dev.txt
+      - name: pytest (unitaires, données, modèle, MLflow, API, interface)
+        run: >
+          pytest --cov --cov-report=term --cov-report=xml --cov-report=html
+          --cov-fail-under=80 --junitxml=reports/junit.xml
+      - name: Pipeline complet sur données synthétiques (5 étapes)
+        run: |
+          python scripts/ci_params.py
+          export COMPLAINTS_PARAMS=params.ci.yaml MLFLOW_DISABLED=1
+          python -m src.download
+          python -m src.pipeline
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: rapports-tests
+          path: |
+            complaints-ml/coverage.xml
+            complaints-ml/htmlcov/
+            complaints-ml/reports/
+
+  security:
+    name: Sécurité du code et des dépendances
+    runs-on: ubuntu-24.04
+    needs: lint
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # gitleaks analyse tout l'historique du projet
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: pip install bandit==1.9.4 pip-audit==2.10.1
+      - name: bandit (analyse statique)
+        run: bandit -r src api ui -ll
+      - name: pip-audit (vulnérabilités connues des dépendances)
+        run: |
+          for f in requirements/api.txt requirements/ui.txt requirements/train.txt requirements/mlflow.txt; do
+            echo "== $f"; pip-audit -r "$f" --strict --desc
+          done
+      - name: gitleaks (secrets dans l'historique du dossier complaints-ml/)
+        run: >
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo" zricethezav/gitleaks:v8.30.1
+          git /repo --redact --verbose --log-opts="-- complaints-ml"
+
+  images:
+    name: Image ${{ matrix.image }} (build + Trivy)
+    runs-on: ubuntu-24.04
+    needs: [test, security]
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [api, ui, train, mlflow]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: complaints-ml
+          file: complaints-ml/docker/${{ matrix.image }}.Dockerfile
+          tags: complaints-ml/${{ matrix.image }}:ci
+          load: true
+          cache-from: type=gha,scope=complaints-ml-${{ matrix.image }}
+          cache-to: type=gha,mode=max,scope=complaints-ml-${{ matrix.image }}
+      - name: Trivy — 0 vulnérabilité critique
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: complaints-ml/${{ matrix.image }}:ci
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+      - name: Trivy — rapport des vulnérabilités hautes (à corriger ou justifier)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: complaints-ml/${{ matrix.image }}:ci
+          severity: HIGH
+          ignore-unfixed: true
+          exit-code: "0"
+          format: table
+          output: trivy-${{ matrix.image }}.txt
+          skip-setup-trivy: true
+      - uses: actions/upload-artifact@v7
+        with:
+          name: trivy-${{ matrix.image }}
+          path: trivy-${{ matrix.image }}.txt
+
+  integration:
+    name: Intégration (stack Docker Compose + smoke test)
+    runs-on: ubuntu-24.04
+    needs: images
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Configuration (.env, certificat, paramètres CI)
+        run: |
+          pip install pyyaml==6.0.5 pytest==9.2.0 httpx==0.29.0
+          python scripts/generate_env.py
+          python scripts/ci_params.py
+          sh scripts/generate_cert.sh localhost
+      - name: Démarrage de la stack de production
+        run: docker compose -f docker-compose.prod.yml up -d --build --wait --wait-timeout 300
+      - name: Entraînement (job train), porte de qualité et promotion
+        run: |
+          export UID GID=$(id -g)
+          docker compose -f docker-compose.prod.yml --profile train run --rm \
+            -e COMPLAINTS_PARAMS=params.ci.yaml train \
+            sh -c "python -m src.download && python -m src.pipeline && python -m src.registry promote"
+      - name: Rechargement du modèle par l'API
+        run: bash scripts/reload_model.sh https://localhost
+      - name: Smoke test (sondes, connexion, prédiction, 401 / 403 / 422)
+        run: bash scripts/smoke_test.sh https://localhost
+      - name: Tests d'intégration à travers nginx
+        run: |
+          set -a; . ./.env; set +a
+          SMOKE_BASE_URL=https://localhost pytest tests/integration -p no:cacheprovider -o addopts=""
+      - name: Journaux en cas d'échec
+        if: failure()
+        run: docker compose -f docker-compose.prod.yml logs --no-color --tail 200
+      - name: Arrêt
+        if: always()
+        run: docker compose -f docker-compose.prod.yml down -v

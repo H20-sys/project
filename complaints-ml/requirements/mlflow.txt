@@ -1,0 +1,3 @@
+# Serveur MLflow (image docker/mlflow.Dockerfile) : suivi et registre, métadonnées dans PostgreSQL
+mlflow==3.19.0
+psycopg2-binary==2.9.13

@@ -1,0 +1,17 @@
+{
+  "rows_in": 100000,
+  "excluded_products_rows": 0,
+  "unknown_products": [],
+  "unknown_products_rows": 0,
+  "rows_out": 100000,
+  "dropped_too_short": 0,
+  "class_counts": {
+    "bank_account": 10498,
+    "credit_card": 14713,
+    "credit_reporting": 25000,
+    "debt_collection": 24053,
+    "loan": 10124,
+    "money_transfer": 3951,
+    "mortgage": 11661
+  }
+}

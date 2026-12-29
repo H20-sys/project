@@ -1,0 +1,15 @@
+{
+  "test_metrics": {
+    "f1_macro": 0.8297438089442022,
+    "f1_weighted": 0.8391276233082903,
+    "accuracy": 0.8395366904442404,
+    "latency_p50_ms": 4.034200000091914,
+    "latency_p95_ms": 4.966979999949215,
+    "passes_min_threshold": true,
+    "reaches_target": true
+  },
+  "registered": {
+    "model_name": "complaint-classifier",
+    "version": 2
+  }
+}

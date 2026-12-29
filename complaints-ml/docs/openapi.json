@@ -1,0 +1,1334 @@
+{
+  "components": {
+    "schemas": {
+      "BatchPredictRequest": {
+        "additionalProperties": false,
+        "examples": [
+          {
+            "texts": [
+              "I was charged a late fee on my credit card even though I paid before the due date, and the bank refuses to refund it.",
+              "My mortgage servicer lost my loan modification documents again."
+            ]
+          }
+        ],
+        "properties": {
+          "texts": {
+            "description": "De 1 à 100 réclamations.",
+            "items": {
+              "description": "Texte libre de la réclamation, de 10 à 5 000 caractères.",
+              "maxLength": 5000,
+              "minLength": 10,
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Texts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "texts"
+        ],
+        "title": "BatchPredictRequest",
+        "type": "object"
+      },
+      "BatchPredictResponse": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "model_version": {
+            "title": "Model Version",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/Prediction"
+            },
+            "title": "Results",
+            "type": "array"
+          }
+        },
+        "required": [
+          "results",
+          "count",
+          "model_version",
+          "request_id"
+        ],
+        "title": "BatchPredictResponse",
+        "type": "object"
+      },
+      "Body_login_v1_auth_token_post": {
+        "properties": {
+          "client_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Id"
+          },
+          "client_secret": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "format": "password",
+            "title": "Client Secret"
+          },
+          "grant_type": {
+            "anyOf": [
+              {
+                "pattern": "^password$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grant Type"
+          },
+          "password": {
+            "format": "password",
+            "title": "Password",
+            "type": "string"
+          },
+          "scope": {
+            "default": "",
+            "title": "Scope",
+            "type": "string"
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "Body_login_v1_auth_token_post",
+        "type": "object"
+      },
+      "ClassLabel": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "label_fr": {
+            "title": "Label Fr",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "label_fr"
+        ],
+        "title": "ClassLabel",
+        "type": "object"
+      },
+      "ClassProbability": {
+        "properties": {
+          "label": {
+            "examples": [
+              "credit_card"
+            ],
+            "title": "Label",
+            "type": "string"
+          },
+          "label_fr": {
+            "examples": [
+              "Carte de crédit ou prépayée"
+            ],
+            "title": "Label Fr",
+            "type": "string"
+          },
+          "probability": {
+            "examples": [
+              0.87
+            ],
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Probability",
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "label_fr",
+          "probability"
+        ],
+        "title": "ClassProbability",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "code": {
+            "examples": [
+              "UNAUTHORIZED"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Champs en erreur (422 seulement).",
+            "title": "Details"
+          },
+          "message": {
+            "examples": [
+              "Jeton expiré."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "request_id": {
+            "examples": [
+              "3f2b9c1e8d7a4b6c9e0f1a2b3c4d5e6f"
+            ],
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "request_id"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "FeedbackRequest": {
+        "additionalProperties": false,
+        "examples": [
+          {
+            "correct_label": "credit_card",
+            "model_version": "3",
+            "predicted_label": "bank_account",
+            "text": "I was charged a late fee on my credit card even though I paid before the due date, and the bank refuses to refund it."
+          }
+        ],
+        "properties": {
+          "correct_label": {
+            "description": "Classe correcte, parmi celles de GET /v1/model/info.",
+            "maxLength": 64,
+            "title": "Correct Label",
+            "type": "string"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "predicted_label": {
+            "maxLength": 64,
+            "title": "Predicted Label",
+            "type": "string"
+          },
+          "text": {
+            "description": "Texte libre de la réclamation, de 10 à 5 000 caractères.",
+            "maxLength": 5000,
+            "minLength": 10,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "predicted_label",
+          "correct_label"
+        ],
+        "title": "FeedbackRequest",
+        "type": "object"
+      },
+      "FeedbackResponse": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "stored_at": {
+            "title": "Stored At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "stored_at"
+        ],
+        "title": "FeedbackResponse",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "examples": [
+              "ok"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "ModelInfo": {
+        "properties": {
+          "alias": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "examples": [
+              "champion"
+            ],
+            "title": "Alias"
+          },
+          "classes": {
+            "items": {
+              "$ref": "#/components/schemas/ClassLabel"
+            },
+            "title": "Classes",
+            "type": "array"
+          },
+          "metrics": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "examples": [
+              {
+                "accuracy_test": 0.86,
+                "f1_macro_test": 0.84
+              }
+            ],
+            "title": "Metrics",
+            "type": "object"
+          },
+          "name": {
+            "examples": [
+              "complaint-classifier"
+            ],
+            "title": "Name",
+            "type": "string"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "source": {
+            "description": "mlflow, local ou dummy.",
+            "examples": [
+              "mlflow"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "trained_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "examples": [
+              "2026-12-23T14:05:12+00:00"
+            ],
+            "title": "Trained At"
+          },
+          "version": {
+            "examples": [
+              "3"
+            ],
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "source",
+          "classes"
+        ],
+        "title": "ModelInfo",
+        "type": "object"
+      },
+      "PredictRequest": {
+        "additionalProperties": false,
+        "examples": [
+          {
+            "text": "I was charged a late fee on my credit card even though I paid before the due date, and the bank refuses to refund it."
+          }
+        ],
+        "properties": {
+          "text": {
+            "description": "Texte libre de la réclamation, de 10 à 5 000 caractères.",
+            "maxLength": 5000,
+            "minLength": 10,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "PredictRequest",
+        "type": "object"
+      },
+      "PredictResponse": {
+        "properties": {
+          "confidence": {
+            "description": "Probabilité de la classe prédite.",
+            "examples": [
+              0.87
+            ],
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "label": {
+            "examples": [
+              "credit_card"
+            ],
+            "title": "Label",
+            "type": "string"
+          },
+          "label_fr": {
+            "examples": [
+              "Carte de crédit ou prépayée"
+            ],
+            "title": "Label Fr",
+            "type": "string"
+          },
+          "model_version": {
+            "examples": [
+              "3"
+            ],
+            "title": "Model Version",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "top3": {
+            "description": "Les 3 classes les plus probables, de la plus probable à la moins probable.",
+            "items": {
+              "$ref": "#/components/schemas/ClassProbability"
+            },
+            "title": "Top3",
+            "type": "array"
+          }
+        },
+        "required": [
+          "label",
+          "label_fr",
+          "confidence",
+          "top3",
+          "model_version",
+          "request_id"
+        ],
+        "title": "PredictResponse",
+        "type": "object"
+      },
+      "Prediction": {
+        "properties": {
+          "confidence": {
+            "description": "Probabilité de la classe prédite.",
+            "examples": [
+              0.87
+            ],
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "label": {
+            "examples": [
+              "credit_card"
+            ],
+            "title": "Label",
+            "type": "string"
+          },
+          "label_fr": {
+            "examples": [
+              "Carte de crédit ou prépayée"
+            ],
+            "title": "Label Fr",
+            "type": "string"
+          },
+          "top3": {
+            "description": "Les 3 classes les plus probables, de la plus probable à la moins probable.",
+            "items": {
+              "$ref": "#/components/schemas/ClassProbability"
+            },
+            "title": "Top3",
+            "type": "array"
+          }
+        },
+        "required": [
+          "label",
+          "label_fr",
+          "confidence",
+          "top3"
+        ],
+        "title": "Prediction",
+        "type": "object"
+      },
+      "ReadyResponse": {
+        "properties": {
+          "model_version": {
+            "examples": [
+              "3"
+            ],
+            "title": "Model Version",
+            "type": "string"
+          },
+          "status": {
+            "examples": [
+              "ready"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "model_version"
+        ],
+        "title": "ReadyResponse",
+        "type": "object"
+      },
+      "ReloadResponse": {
+        "properties": {
+          "model": {
+            "$ref": "#/components/schemas/ModelInfo"
+          },
+          "previous_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "examples": [
+              "2"
+            ],
+            "title": "Previous Version"
+          },
+          "status": {
+            "examples": [
+              "reloaded"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "previous_version",
+          "model"
+        ],
+        "title": "ReloadResponse",
+        "type": "object"
+      },
+      "TokenResponse": {
+        "properties": {
+          "access_token": {
+            "title": "Access Token",
+            "type": "string"
+          },
+          "expires_in": {
+            "description": "Durée de validité en secondes.",
+            "examples": [
+              1800
+            ],
+            "title": "Expires In",
+            "type": "integer"
+          },
+          "role": {
+            "examples": [
+              "user"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "token_type": {
+            "default": "bearer",
+            "title": "Token Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "access_token",
+          "expires_in",
+          "role"
+        ],
+        "title": "TokenResponse",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "OAuth2PasswordBearer": {
+        "flows": {
+          "password": {
+            "scopes": {},
+            "tokenUrl": "v1/auth/token"
+          }
+        },
+        "type": "oauth2"
+      }
+    }
+  },
+  "info": {
+    "description": "\nClasse automatiquement une réclamation client (texte libre, en anglais) dans l'une\ndes 7 catégories de produit financier, et renvoie les 3 classes les plus probables.\n\n**Authentification** : obtenir un jeton avec `POST /v1/auth/token` (identifiant et\nmot de passe), puis l'envoyer dans l'en-tête `Authorization: Bearer <jeton>`.\nLe jeton expire après 30 minutes.\n\n**Limites** : 60 requêtes par minute et par utilisateur (429 au-delà), corps de\nrequête limité à 1 Mo (413), texte de 10 à 5 000 caractères (422).\n\nToutes les erreurs ont la forme `{\"code\", \"message\", \"request_id\"}`.\n",
+    "title": "API de classification des réclamations clients",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "L'API répond (liveness)",
+        "tags": [
+          "Supervision"
+        ]
+      }
+    },
+    "/ready": {
+      "get": {
+        "operationId": "ready_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "SERVICE_UNAVAILABLE",
+                  "message": "Modèle non chargé.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Modèle non chargé."
+          }
+        },
+        "summary": "Le modèle est chargé (readiness)",
+        "tags": [
+          "Supervision"
+        ]
+      }
+    },
+    "/v1/admin/reload": {
+      "post": {
+        "description": "À appeler après une promotion ou un retour arrière dans le registre MLflow.",
+        "operationId": "reload_model_v1_admin_reload_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReloadResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "UNAUTHORIZED",
+                  "message": "Jeton expiré.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Jeton absent, invalide ou expiré."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "FORBIDDEN",
+                  "message": "Rôle insuffisant pour cette opération.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rôle insuffisant."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "RATE_LIMITED",
+                  "message": "Limite de 60 requêtes par minute atteinte.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Plus de 60 requêtes par minute."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "SERVICE_UNAVAILABLE",
+                  "message": "Modèle non chargé.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Modèle non chargé."
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Recharger le modèle depuis l'alias champion",
+        "tags": [
+          "Administration"
+        ]
+      }
+    },
+    "/v1/auth/token": {
+      "post": {
+        "description": "Formulaire OAuth2 (`application/x-www-form-urlencoded`) : champs `username` et `password`.",
+        "operationId": "login_v1_auth_token_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_login_v1_auth_token_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "UNAUTHORIZED",
+                  "message": "Jeton expiré.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Jeton absent, invalide ou expiré."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "Requête invalide.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Entrée invalide (texte de 10 à 5 000 caractères)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "RATE_LIMITED",
+                  "message": "Limite de 60 requêtes par minute atteinte.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Plus de 60 requêtes par minute."
+          }
+        },
+        "summary": "Obtenir un jeton JWT",
+        "tags": [
+          "Authentification"
+        ]
+      }
+    },
+    "/v1/feedback": {
+      "post": {
+        "description": "Enregistre la bonne classe pour un futur ré-entraînement (conservation 90 jours).",
+        "operationId": "feedback_v1_feedback_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "UNAUTHORIZED",
+                  "message": "Jeton expiré.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Jeton absent, invalide ou expiré."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "FORBIDDEN",
+                  "message": "Rôle insuffisant pour cette opération.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rôle insuffisant."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "PAYLOAD_TOO_LARGE",
+                  "message": "Corps de requête limité à 1048576 octets.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Corps de requête supérieur à 1 Mo."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "Requête invalide.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Entrée invalide (texte de 10 à 5 000 caractères)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "RATE_LIMITED",
+                  "message": "Limite de 60 requêtes par minute atteinte.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Plus de 60 requêtes par minute."
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Corriger une prédiction",
+        "tags": [
+          "Prédiction"
+        ]
+      }
+    },
+    "/v1/model/info": {
+      "get": {
+        "operationId": "model_info_v1_model_info_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelInfo"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "UNAUTHORIZED",
+                  "message": "Jeton expiré.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Jeton absent, invalide ou expiré."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "FORBIDDEN",
+                  "message": "Rôle insuffisant pour cette opération.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rôle insuffisant."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "RATE_LIMITED",
+                  "message": "Limite de 60 requêtes par minute atteinte.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Plus de 60 requêtes par minute."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "SERVICE_UNAVAILABLE",
+                  "message": "Modèle non chargé.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Modèle non chargé."
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Version, métriques et date d'entraînement du modèle servi",
+        "tags": [
+          "Modèle"
+        ]
+      }
+    },
+    "/v1/predict": {
+      "post": {
+        "description": "Renvoie la classe prédite, sa probabilité, les 3 meilleures classes et la version du modèle.",
+        "operationId": "predict_v1_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "UNAUTHORIZED",
+                  "message": "Jeton expiré.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Jeton absent, invalide ou expiré."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "FORBIDDEN",
+                  "message": "Rôle insuffisant pour cette opération.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rôle insuffisant."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "PAYLOAD_TOO_LARGE",
+                  "message": "Corps de requête limité à 1048576 octets.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Corps de requête supérieur à 1 Mo."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "Requête invalide.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Entrée invalide (texte de 10 à 5 000 caractères)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "RATE_LIMITED",
+                  "message": "Limite de 60 requêtes par minute atteinte.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Plus de 60 requêtes par minute."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "SERVICE_UNAVAILABLE",
+                  "message": "Modèle non chargé.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Modèle non chargé."
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Classer une réclamation",
+        "tags": [
+          "Prédiction"
+        ]
+      }
+    },
+    "/v1/predict/batch": {
+      "post": {
+        "operationId": "predict_batch_v1_predict_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchPredictRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchPredictResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "UNAUTHORIZED",
+                  "message": "Jeton expiré.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Jeton absent, invalide ou expiré."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "FORBIDDEN",
+                  "message": "Rôle insuffisant pour cette opération.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rôle insuffisant."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "PAYLOAD_TOO_LARGE",
+                  "message": "Corps de requête limité à 1048576 octets.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Corps de requête supérieur à 1 Mo."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "VALIDATION_ERROR",
+                  "message": "Requête invalide.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Entrée invalide (texte de 10 à 5 000 caractères)."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "RATE_LIMITED",
+                  "message": "Limite de 60 requêtes par minute atteinte.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Plus de 60 requêtes par minute."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "SERVICE_UNAVAILABLE",
+                  "message": "Modèle non chargé.",
+                  "request_id": "3f2b9c1e8d7a4b6c"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Modèle non chargé."
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Classer jusqu'à 100 réclamations",
+        "tags": [
+          "Prédiction"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "description": "Obtention du jeton JWT.",
+      "name": "Authentification"
+    },
+    {
+      "description": "Classement des réclamations (rôle user ou admin).",
+      "name": "Prédiction"
+    },
+    {
+      "description": "Informations sur le modèle servi.",
+      "name": "Modèle"
+    },
+    {
+      "description": "Opérations réservées au rôle admin.",
+      "name": "Administration"
+    },
+    {
+      "description": "Sondes de vie et de disponibilité, sans authentification.",
+      "name": "Supervision"
+    }
+  ]
+}
